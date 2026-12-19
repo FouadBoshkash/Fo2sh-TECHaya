@@ -382,18 +382,12 @@ function signIn(btn){
   C.err = ""; C.st = "authing"; foot();
   load().then(function(api){
     var p = new api.Provider();
-    if(isPhoneLike()) return api.redirect(api.auth, p);   /* phone: full page, popup breaks there */
-    return api.signIn(api.auth, p).catch(function(e){
-      var c = String((e && e.code) || "").toLowerCase();
-      if(c.indexOf("popup-blocked") >= 0 || c.indexOf("operation-not-supported") >= 0 || c.indexOf("popup-closed") >= 0){
-        return api.redirect(api.auth, p);       /* desktop: same sign-in, full page */
-      }
-      throw e;
-    });
+    /* full-page sign-in everywhere: the popup gets closed by the browser on some setups */
+    return api.redirect(api.auth, p);
   }).then(function(){
     /* onAuthStateChanged finishes the job */
   }).catch(function(e){
-    C.st = "signin"; C.err = why(e); screen();
+    C.st = "signin"; C.err = why(e) + " (" + String((e && (e.code || e.message)) || e) + ")"; screen();
   });
 }
 
@@ -408,7 +402,7 @@ function wire(){
   C.st = "boot"; waiting("بنجهّز…");
   load().then(function(api){
     try{
-      api.redirectResult(api.auth).catch(function(e){ C.st = "signin"; C.err = why(e); screen(); });
+      api.redirectResult(api.auth).catch(function(e){ C.st = "signin"; C.err = why(e) + " (" + String((e && (e.code || e.message)) || e) + ")"; screen(); });
     }catch(e){}
     api.onAuth(api.auth, function(u){
       if(u && u.uid) enter(u);
