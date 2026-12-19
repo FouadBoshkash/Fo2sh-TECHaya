@@ -1,0 +1,3147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191C30">
+<meta name="color-scheme" content="light">
+<title>Fo2sh TECHaya</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#000000;
+  --navy:#191C30;
+  --navy-deep:#150E27;
+  --plum:#312F43;
+  --cyan:#7CCEE2;
+  --cyan-light:#94F3FA;
+  --peach:#DD8E73;
+  --text:#1E1E22;
+  --paper:#FFFFFF;
+  --wash:rgba(25,28,48,.045);
+  --wash-2:rgba(25,28,48,.07);
+  --hair:rgba(25,28,48,.13);
+  --hair-soft:rgba(25,28,48,.075);
+  --mute:rgba(25,28,48,.58);
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--text)}
+body{font-family:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+::selection{background:rgba(124,206,226,.45);color:#150E27}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 80px}
+
+/* ---------- brand header ---------- */
+.brand{position:relative;overflow:hidden;background:linear-gradient(103deg,#150E27 0%,#191C30 46%,#1B2038 78%,#191C30 100%);border-bottom:1px solid rgba(124,206,226,.26)}
+.brand::before{content:"";position:absolute;top:-120px;inset-inline-start:-30px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(124,206,226,.20),rgba(124,206,226,0) 68%);pointer-events:none}
+.brand::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:linear-gradient(to left,rgba(124,206,226,0),rgba(124,206,226,.85) 28%,rgba(221,142,115,.8) 72%,rgba(221,142,115,0));opacity:.9;pointer-events:none}
+.brand-in{position:relative;max-width:680px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:calc(16px + env(safe-area-inset-top)) 18px 16px}
+.brand-mark{width:38px;height:auto;flex:0 0 auto;display:block;filter:drop-shadow(0 3px 10px rgba(0,0,0,.45))}
+.brand-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.brand-word{width:163px;height:auto;display:block}
+
+/* ---------- sticky bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair-soft);padding:10px 0 9px;margin:0 -16px 16px}
+.topbar > *{margin-inline:16px}
+.navrow{display:flex;align-items:center;gap:9px}
+.navrow .wsbar{flex:1;min-width:0}
+.back{flex:0 0 auto;font:inherit;font-size:15.5px;font-weight:600;background:none;border:0;border-radius:10px;padding:9px 2px;color:rgba(25,28,48,.62);cursor:pointer;white-space:nowrap}
+.back:active{color:var(--navy)}
+.homeword{font-size:17px;font-weight:700;color:var(--navy)}
+.searchrow{display:flex;gap:9px;margin-top:9px}
+.searchwrap{position:relative;flex:1;min-width:0}
+.search{width:100%;font:inherit;font-size:17px;height:48px;padding:0 14px;padding-left:40px;border:1px solid var(--hair-soft);border-radius:13px;background:var(--wash);color:var(--text);transition:background .15s,border-color .15s,box-shadow .15s}
+.search::placeholder{color:rgba(25,28,48,.45)}
+.search:focus{outline:0;background:#fff;border-color:rgba(124,206,226,.9);box-shadow:0 0 0 3px rgba(124,206,226,.26)}
+.clearq{position:absolute;top:50%;left:2px;transform:translateY(-50%);background:none;border:0;font:inherit;font-size:22px;line-height:1;padding:6px 11px;color:rgba(25,28,48,.55);cursor:pointer}
+.addbtn{font:inherit;font-size:15px;font-weight:700;line-height:1.15;height:48px;padding:0 14px;border:0;border-radius:13px;background:var(--navy);color:#fff;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(21,14,39,.22);transition:transform .12s,background .15s}
+.addbtn:active{transform:scale(.97);background:var(--navy-deep)}
+.brand-util{margin-inline-start:auto;display:flex;align-items:center;gap:2px;flex:0 0 auto}
+.brand-link{font:inherit;font-size:13.5px;font-weight:600;background:none;border:0;padding:9px 6px;border-radius:9px;color:rgba(148,243,250,.7);cursor:pointer;white-space:nowrap}
+.brand-link:active{color:#94F3FA;background:rgba(148,243,250,.1)}
+
+/* ---------- page head ---------- */
+h1.big{font-size:34px;line-height:1.2;margin:2px 0 3px;font-weight:800;letter-spacing:-.6px;color:var(--navy-deep)}
+h1.big::before{content:"";display:block;width:38px;height:3px;border-radius:2px;background:var(--cyan);margin:4px 0 11px}
+.sub{color:var(--mute);font-size:15px;margin-bottom:18px}
+
+/* ---------- list rows ---------- */
+.list{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:13px;width:100%;text-align:right;background:transparent;border:0;border-bottom:1px solid var(--hair-soft);padding:15px 2px;font:inherit;color:var(--text);cursor:pointer;transition:background .15s}
+.row:active{background:var(--wash)}
+.list .row:last-child{border-bottom:0}
+.num{flex:0 0 auto;min-width:30px;font-size:24px;font-weight:700;line-height:1.15;text-align:center;color:var(--plum);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.rowbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.rowtitle{font-size:19px;font-weight:600;line-height:1.4;color:var(--navy)}
+.rowmeta{font-size:14px;color:var(--mute)}
+.badge{flex:0 0 auto;font-size:13px;font-weight:600;line-height:1.4;padding:3px 9px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.badge.st-idea{background:rgba(25,28,48,.06);border-color:rgba(25,28,48,.13);color:rgba(25,28,48,.78)}
+.badge.st-written{background:rgba(124,206,226,.24);border-color:rgba(124,206,226,.55);color:#191C30}
+.badge.st-shot{background:rgba(221,142,115,.2);border-color:rgba(221,142,115,.55);color:#191C30}
+.badge.st-done{background:var(--navy);border-color:var(--navy);color:#fff}
+.badge.st-delivered{background:rgba(124,206,226,.24);border-color:rgba(124,206,226,.55);color:#191C30}
+.badge.st-paid{background:rgba(221,142,115,.22);border-color:rgba(221,142,115,.6);color:#191C30}
+.chev{flex:0 0 auto;font-size:20px;line-height:1;color:rgba(25,28,48,.42)}
+.crumb{font-size:13px;color:rgba(25,28,48,.58);margin-top:1px}
+
+/* ---------- detail panel ---------- */
+.panel{padding:2px 0 18px;border-bottom:1px solid var(--hair-soft);margin-bottom:4px}
+.level,.lbl{display:flex;align-items:center;font-size:14px;font-weight:700;letter-spacing:.1px;color:var(--plum)}
+.level{margin-bottom:6px}
+.level::before,.lbl::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-inline-end:8px;flex:0 0 auto}
+.lbl{margin:20px 0 8px}
+.titlein{display:block;width:100%;font:inherit;font-size:27px;font-weight:800;line-height:1.3;border:0;border-bottom:1px solid var(--hair);padding:4px 0 7px;background:transparent;color:var(--navy-deep);resize:none;overflow:hidden;white-space:pre-wrap;letter-spacing:-.4px;border-radius:0;transition:border-color .15s,box-shadow .15s}
+.titlein:focus{outline:0;border-bottom-color:var(--cyan);box-shadow:0 1px 0 0 var(--cyan)}
+.titlein::placeholder{color:rgba(25,28,48,.32)}
+
+/* segmented controls */
+.switch{display:inline-flex;background:var(--wash);border:1px solid var(--hair-soft);border-radius:13px;padding:3px;gap:3px}
+.swbtn{font:inherit;font-size:15px;font-weight:600;padding:8px 20px;background:none;border:0;border-radius:10px;color:rgba(25,28,48,.62);cursor:pointer;transition:background .15s,color .15s}
+.swbtn.on{background:var(--navy);color:#fff;box-shadow:0 1px 3px rgba(21,14,39,.25)}
+.wsbar{display:flex;background:var(--wash);border:1px solid var(--hair-soft);border-radius:14px;padding:3px;gap:3px;margin:0}
+.wsbtn{flex:1;min-width:0;font:inherit;font-size:16.5px;font-weight:700;line-height:1.2;padding:9px 6px;background:none;border:0;border-radius:11px;color:rgba(25,28,48,.58);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s,color .15s}
+.wsbtn.on{background:var(--navy);color:#fff;box-shadow:0 1px 3px rgba(21,14,39,.25)}
+
+/* status chips */
+.statusrow{display:flex;flex-wrap:wrap;gap:8px}
+.status{font:inherit;font-size:15px;font-weight:600;padding:9px 16px;border:1px solid rgba(25,28,48,.18);border-radius:999px;background:transparent;color:rgba(25,28,48,.72);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.status.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tglrow{display:flex;flex-wrap:wrap;gap:8px}
+.tgl{font:inherit;font-size:15.5px;font-weight:600;padding:10px 17px;border:1px solid rgba(25,28,48,.18);border-radius:999px;background:transparent;color:rgba(25,28,48,.72);cursor:pointer}
+.tgl.on{background:rgba(124,206,226,.24);border-color:rgba(124,206,226,.65);color:#191C30}
+
+/* fields */
+.linkrow{display:flex;gap:9px}
+.linkin{flex:1;min-width:0;font:inherit;font-size:16px;height:48px;padding:0 13px;border:1px solid var(--hair-soft);border-radius:13px;background:var(--wash);color:var(--text);text-align:left;direction:ltr}
+.linkin::placeholder{color:rgba(25,28,48,.38)}
+.linkin:focus{outline:0;background:#fff;border-color:rgba(124,206,226,.9);box-shadow:0 0 0 3px rgba(124,206,226,.26)}
+.openbtn{font:inherit;font-size:15px;font-weight:600;height:48px;padding:0 17px;border:1px solid var(--hair);border-radius:13px;background:#fff;color:var(--navy);cursor:pointer}
+.openbtn:active{background:var(--wash)}
+.prose{display:block;width:100%;font:inherit;font-size:16.5px;line-height:1.75;padding:13px 15px;border:1px solid var(--hair-soft);border-radius:var(--r);background:var(--wash);color:var(--text);white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;transition:background .15s,border-color .15s,box-shadow .15s}
+.prose.raw{resize:none;overflow:hidden;font-family:inherit}
+.prose.raw:focus{outline:0;background:#fff;border-color:rgba(124,206,226,.9);box-shadow:0 0 0 3px rgba(124,206,226,.26)}
+.prose.view{overflow:hidden;cursor:text;min-height:48px}
+.prose.view.empty{color:rgba(25,28,48,.4)}
+.prose.big{min-height:158px;font-size:17px;line-height:1.85;border-inline-start:3px solid rgba(124,206,226,.85);padding-inline-start:16px}
+.prose strong{font-weight:800}
+.prose em{font-style:italic}
+.prose del{text-decoration:line-through;text-decoration-thickness:1px;color:rgba(25,28,48,.72)}
+.prose code{display:block;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,ui-monospace,Menlo,Consolas,monospace;font-size:15.5px;line-height:1.75;border:1px solid var(--hair-soft);border-radius:10px;background:#fff;padding:10px 12px;margin:8px 0;white-space:pre-wrap;unicode-bidi:plaintext;overflow-wrap:break-word}
+.prosebox{display:block}
+.delbtn{font:inherit;font-size:15px;font-weight:600;margin-top:28px;padding:11px 18px;border:1px solid rgba(221,142,115,.6);border-radius:13px;background:rgba(221,142,115,.1);color:var(--navy);cursor:pointer}
+.delbtn:active{background:rgba(221,142,115,.2)}
+.empty{color:rgba(25,28,48,.56);font-size:15.5px;padding:26px 6px;text-align:center}
+.addwide{display:block;width:100%;font:inherit;font-size:17px;font-weight:700;line-height:1.3;padding:15px 12px;border:1px solid rgba(124,206,226,.6);border-radius:var(--r);background:rgba(124,206,226,.16);color:var(--navy);cursor:pointer;margin-top:26px;transition:background .15s}
+.addwide:active{background:rgba(124,206,226,.3)}
+.mmeta{font-size:14px;color:var(--mute);margin-top:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 20px;border-radius:999px;font-size:15px;z-index:60;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(21,14,39,.3)}
+.warn{font-size:14.5px;border:1px solid rgba(221,142,115,.55);background:rgba(221,142,115,.1);border-radius:12px;padding:10px 13px;margin:14px 0;color:var(--navy)}
+.rawcopy{width:100%;font:inherit;font-size:13px;direction:ltr;text-align:left;border:1px solid var(--hair);border-radius:12px;padding:10px;background:var(--wash);color:var(--text)}
+@media (max-width:380px){
+  .brand-in{gap:10px;padding-inline:14px}
+  .brand-mark{width:33px}
+  .brand-word{width:130px}
+  .brand-link{font-size:12.5px;padding:9px 4px}
+  .brand-util{gap:0}
+  .addbtn{font-size:14px;padding:0 11px}
+  .wsbtn{font-size:15.5px}
+}
+@media (min-width:600px){
+  .brand-mark{width:44px}
+  .brand-word{width:184px}
+  .brand-in{padding-block:20px}
+}
+
+
+
+@media (max-width:560px){
+  .brand-in{gap:10px;padding-inline:14px}
+  .brand-word{width:116px}
+  .brand-link{font-size:12.5px;padding:8px 3px}
+}
+@media (max-width:380px){
+  .brand-word{width:92px}
+  .brand-link{font-size:12px;padding:8px 2px}
+}
+/* wide screens: use the width (phones stay exactly as they are) */
+@media (min-width:900px){
+  .wrap{max-width:min(1300px,94vw);padding-inline:32px}
+  .fsline,.fscard{max-width:min(1300px,94vw)}
+  .brand-in{max-width:min(1300px,94vw);padding-inline:32px}
+  .brand-util{flex-wrap:nowrap}
+  .brand-link{white-space:nowrap}
+}
+
+/* ---------- file save bar ---------- */
+body{padding-bottom:104px}
+#fsbar{position:fixed;inset-inline:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--hair);padding:9px 14px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(21,14,39,.08)}
+.fsline{display:flex;align-items:center;gap:8px;font-size:13.5px;color:rgba(25,28,48,.66);max-width:680px;margin:0 auto;line-height:1.35}
+.fsdot{width:8px;height:8px;border-radius:50%;background:#2FA36B;flex:0 0 auto}
+.fsline.fsbad .fsdot{background:#C2453D}
+.fsline.fswarn .fsdot{background:#C98A2E}
+.fsline.fsoff .fsdot{background:#9A9AA6}
+.fsline.fsbad .fstxt{color:#A8322B;font-weight:600}
+.fstxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:rtl}
+.fscard{position:relative;max-width:680px;margin:9px auto 0;border:1px solid rgba(124,206,226,.6);background:linear-gradient(180deg,rgba(124,206,226,.10),rgba(124,206,226,.03));border-radius:14px;padding:12px 13px}
+.fsx{position:absolute;top:4px;inset-inline-end:6px;background:none;border:0;font:inherit;font-size:20px;line-height:1;padding:6px 8px;color:rgba(25,28,48,.45);cursor:pointer;border-radius:8px}
+.fsx:active{background:var(--wash);color:var(--navy)}
+.fstitle{font-size:16px;padding-inline-end:26px;font-weight:700;color:var(--navy-deep);margin-bottom:3px}
+.fsnote{font-size:13.5px;line-height:1.5;color:rgba(25,28,48,.7);margin-bottom:10px}
+.fsbtn{font:inherit;font-size:15px;font-weight:700;width:100%;height:44px;border:0;border-radius:12px;background:var(--navy);color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(21,14,39,.2)}
+.fsbtn:active{background:var(--navy-deep)}
+.fsbtn2{background:transparent;color:var(--navy);border:1px solid rgba(25,28,48,.22);box-shadow:none;margin-top:7px}
+.fsbtn2:active{background:var(--wash)}
+/* ---------- sign in ---------- */
+.signwrap{min-height:calc(100vh - 92px);display:flex;align-items:center;justify-content:center;padding:26px 20px 44px}
+.signbox{width:100%;max-width:440px;text-align:center}
+.signtitle{font-size:26px;line-height:1.25;color:var(--navy-deep);margin:0 0 22px;font-weight:700}
+.signbtn{font:inherit;font-size:16.5px;font-weight:700;width:100%;height:54px;border:0;border-radius:14px;background:var(--navy);color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(21,14,39,.22);display:flex;align-items:center;justify-content:center}
+.signbtn:active{background:var(--navy-deep)}
+.signbtn[disabled]{opacity:.6;cursor:default}
+.signretry{height:46px;font-size:15px;margin-top:18px}
+.signnote{font-size:14.5px;line-height:1.65;color:var(--mute);margin-top:14px}
+.signerr{font-size:14px;line-height:1.55;color:#A8322B;font-weight:600;margin-top:12px;border:1px solid rgba(194,69,61,.35);background:rgba(194,69,61,.06);border-radius:12px;padding:9px 12px}
+.signwait{font-size:15.5px;color:var(--mute);line-height:1.6}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============================================================
+   CloudSync — Google sign-in + Firebase Realtime Database
+   users/{uid}/state  ·  whole app state, debounced writes
+   ============================================================ */
+(function(){
+"use strict";
+
+var VER = "10.12.2";
+var CDN = "https://www.gstatic.com/firebasejs/" + VER + "/";
+
+var O = null;                 /* options handed in by the app */
+var fb = { loading:null, api:null, auth:null, db:null, err:"" };
+
+var C = {
+  st:"boot",                  /* boot | signin | authing | loading | ready | bad */
+  uid:"", mail:"",
+  rev:"",                     /* token of the payload we last wrote */
+  savedAt:null,
+  err:"",
+  dirty:false, writing:false, again:false, timer:null,
+  unsub:null
+};
+
+function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function stamp(d){ d = d || new Date(); return pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds()); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+/* ---------- error text: plain, no codes ---------- */
+function why(e){
+  var c = String((e && (e.code || e.name)) || "").toLowerCase();
+  var m = String((e && e.message) || "");
+  if(c.indexOf("permission") >= 0 || /permission_denied/i.test(m)) return "مفيش إذن للقراءة أو الكتابة في قاعدة البيانات";
+  if(c.indexOf("popup-closed") >= 0) return "قفلت نافذة الدخول قبل ما تخلص";
+  if(c.indexOf("popup-blocked") >= 0) return "المتصفح منع نافذة الدخول، جرّب تاني";
+  if(c.indexOf("unauthorized") >= 0 || /unauthorized/i.test(m)) return "اللينك ده مش متسجل في Authorized domains في Firebase";
+  if(c.indexOf("operation-not-allowed") >= 0) return "الدخول بحساب جوجل مش مفعّل";
+  if(c.indexOf("network") >= 0 || /network|offline|timeout/i.test(m)) return "النت واقف";
+  if(c.indexOf("cancelled") >= 0 || c.indexOf("canceled") >= 0) return "الدخول اتلغى";
+  if(c.indexOf("internal-error") >= 0) return "جوجل رفض الدخول، جرّب تاني";
+  return "حصلت مشكلة، جرّب تاني";
+}
+
+/* ---------- footer: same bar, same look as today ---------- */
+function bar(){
+  var b = document.getElementById("fsbar");
+  if(!b){ b = el("div", ""); b.id = "fsbar"; document.body.appendChild(b); }
+  return b;
+}
+function footText(){
+  if(C.st === "ready"){
+    if(C.err) return "مش بيحفظ · " + C.err;
+    if(C.writing || C.dirty) return "بيحفظ…";
+    return "متزامن · " + (C.savedAt ? stamp(C.savedAt) : "--:--:--");
+  }
+  if(C.st === "loading") return "بنجهّز شغلك…";
+  if(C.st === "authing") return "بندخل بحسابك…";
+  if(C.st === "bad") return "مش قادر أوصل للسيرفر · " + (C.err || "جرّب تاني");
+  return "";
+}
+function foot(){
+  var b = bar(), txt = footText();
+  if(!txt){ b.style.display = "none"; b.innerHTML = ""; document.body.style.paddingBottom = "0px"; return; }
+  b.style.display = "";
+  b.innerHTML = "";
+  var cls = C.err ? " fsbad" : (C.st === "ready" ? "" : " fsoff");
+  var line = el("div", "fsline" + cls);
+  line.appendChild(el("span", "fsdot"));
+  line.appendChild(el("span", "fstxt", txt));
+  b.appendChild(line);
+  if(C.st === "ready" && C.err){
+    var card = el("div", "fscard");
+    card.appendChild(el("div", "fstitle", "الحفظ في السحابة واقف"));
+    card.appendChild(el("div", "fsnote", "التعديلات اللي عملتها موجودة على الجهاز ده بس، ومش هتوصل للموبايل لحد ما الحفظ يرجع."));
+    var b1 = el("button", "fsbtn", "جرّب تاني");
+    b1.onclick = function(){ C.err = ""; C.dirty = true; foot(); write(); };
+    card.appendChild(b1);
+    b.appendChild(card);
+  }
+  document.body.style.paddingBottom = (b.offsetHeight + 18) + "px";
+}
+
+/* ---------- screens ---------- */
+function header(){
+  var h = el("header", "brand");
+  var inner = el("div", "brand-in");
+  var mark = el("img", "brand-mark");
+  mark.src = O.brand.mark; mark.alt = ""; mark.width = 40; mark.height = 51;
+  inner.appendChild(mark);
+  var word = el("img", "brand-word");
+  word.src = O.brand.word; word.alt = "FO2SH"; word.width = 172; word.height = 36;
+  inner.appendChild(word);
+  h.appendChild(inner);
+  return h;
+}
+
+function screen(){
+  var root = O.appRoot;
+  root.innerHTML = "";
+  root.appendChild(header());
+  var box = el("div", "signwrap");
+  var inner = el("div", "signbox");
+  inner.appendChild(el("h1", "signtitle", "Fo2sh TECHaya"));
+  var b = el("button", "signbtn", "ادخل بحساب جوجل");
+  b.setAttribute("aria-label", "الدخول بحساب جوجل");
+  b.onclick = function(){ signIn(b); };
+  inner.appendChild(b);
+  inner.appendChild(el("div", "signnote", "شغلك كله محفوظ في حسابك على جوجل، وبيتزامن لوحده بين الموبايل والكمبيوتر."));
+  if(C.err) inner.appendChild(el("div", "signerr", C.err));
+  box.appendChild(inner);
+  root.appendChild(box);
+  foot();
+}
+
+function waiting(msg, retry){
+  var root = O.appRoot;
+  root.innerHTML = "";
+  root.appendChild(header());
+  var box = el("div", "signwrap");
+  var inner = el("div", "signbox");
+  inner.appendChild(el("div", "signwait", msg));
+  if(retry){
+    var b = el("button", "signbtn signretry", "جرّب تاني");
+    b.onclick = function(){ b.disabled = true; retry(); };
+    inner.appendChild(b);
+  }
+  box.appendChild(inner);
+  root.appendChild(box);
+  foot();
+}
+
+/* ---------- firebase ---------- */
+function load(){
+  if(fb.loading) return fb.loading;
+  fb.loading = Promise.all([
+    import(CDN + "firebase-app.js"),
+    import(CDN + "firebase-auth.js"),
+    import(CDN + "firebase-database.js")
+  ]).then(function(m){
+    var app = m[0].initializeApp(O.config);
+    fb.api = {
+      auth: m[1].getAuth(app),
+      db: m[2].getDatabase(app),
+      onAuth: m[1].onAuthStateChanged,
+      signIn: m[1].signInWithPopup,
+      redirect: m[1].signInWithRedirect,
+      redirectResult: m[1].getRedirectResult,
+      out: m[1].signOut,
+      Provider: m[1].GoogleAuthProvider,
+      ref: m[2].ref, get: m[2].get, set: m[2].set, onValue: m[2].onValue
+    };
+    fb.auth = fb.api.auth; fb.db = fb.api.db;
+    return fb.api;
+  }).catch(function(e){
+    fb.loading = null;               /* let a retry start over */
+    fb.err = why(e);
+    throw e;
+  });
+  return fb.loading;
+}
+
+function signIn(btn){
+  if(btn) btn.disabled = true;
+  C.err = ""; C.st = "authing"; foot();
+  load().then(function(api){
+    var p = new api.Provider();
+    return api.signIn(api.auth, p).catch(function(e){
+      var c = String((e && e.code) || "").toLowerCase();
+      if(c.indexOf("popup-blocked") >= 0 || c.indexOf("operation-not-supported") >= 0){
+        return api.redirect(api.auth, p);       /* phone: same sign-in, full page */
+      }
+      throw e;
+    });
+  }).then(function(){
+    /* onAuthStateChanged finishes the job */
+  }).catch(function(e){
+    C.st = "signin"; C.err = why(e); screen();
+  });
+}
+
+function signOut(){
+  flush().then(function(){
+    if(!fb.api) return;
+    return fb.api.out(fb.api.auth);
+  }).catch(function(){});
+}
+
+function wire(){
+  C.st = "boot"; waiting("بنجهّز…");
+  load().then(function(api){
+    try{ api.redirectResult(api.auth).catch(function(){}); }catch(e){}
+    api.onAuth(api.auth, function(u){
+      if(u && u.uid) enter(u);
+      else leave();
+    });
+  }).catch(function(e){
+    C.st = "signin"; C.err = fb.err || why(e); screen();
+  });
+}
+
+function leave(){
+  if(C.unsub){ try{ C.unsub(); }catch(e){} C.unsub = null; }
+  C.st = "signin"; C.uid = ""; C.mail = ""; C.err = "";
+  C.dirty = false; C.writing = false; C.again = false;
+  clearTimeout(C.timer);
+  screen();
+}
+
+/* ---------- data ---------- */
+function dbPath(){ return "users/" + C.uid + "/state"; }
+
+function stateOf(v){
+  if(!v || typeof v !== "object") return null;
+  var t = null, e = null;
+  if(v.takkaya && Array.isArray(v.takkaya.children)) t = v.takkaya;
+  if(v.eastasia && Array.isArray(v.eastasia.months)) e = v.eastasia;
+  if(!t && !e && Array.isArray(v.children)) t = v;
+  if(!t && !e) return null;
+  return { t:t, e:e, savedAt:v.savedAt || null, rev:v.rev || "" };
+}
+
+function apply(p){
+  if(p.rev) C.rev = p.rev;
+  O.apply(p.t, p.e);
+  if(p.savedAt){
+    var d = new Date(p.savedAt);
+    if(!isNaN(d.getTime())) C.savedAt = d;
+  }
+}
+
+function enter(user){
+  if(C.st === "ready" && C.uid === user.uid) return;
+  C.uid = user.uid; C.mail = user.email || "";
+  C.st = "loading"; C.err = ""; waiting("بنجهّز شغلك…");
+  var api = fb.api;
+  api.get(api.ref(fb.db, dbPath())).then(function(snap){
+    var p = null;
+    try{ p = (snap && snap.exists()) ? stateOf(snap.val()) : null; }catch(e){ p = null; }
+    if(p) apply(p);                     /* the cloud copy is the shared truth */
+    else O.applyLocal();                /* nothing up there yet: take this device's data */
+    C.st = "ready"; C.err = "";
+    if(!C.savedAt) C.savedAt = null;
+    listen();
+    O.render();
+    if(p){ foot(); } else { write(); }  /* first sign-in pushes what this device has */
+  }).catch(function(e){
+    C.st = "bad"; C.err = why(e);
+    waiting("مش قادر أقرأ شغلك من السحابة · " + C.err, function(){ enter(user); });
+  });
+}
+
+function listen(){
+  var api = fb.api;
+  if(C.unsub){ try{ C.unsub(); }catch(e){} }
+  C.unsub = api.onValue(api.ref(fb.db, dbPath()), function(snap){
+    var p = null;
+    try{ p = (snap && snap.exists()) ? stateOf(snap.val()) : null; }catch(e){ p = null; }
+    if(!p) return;
+    if(p.rev && p.rev === C.rev) return;      /* our own write echoing back */
+    apply(p);
+    C.dirty = false; C.writing = false; C.again = false;
+    foot();
+    O.render();
+  }, function(e){
+    C.err = why(e); foot();
+  });
+}
+
+function write(){
+  if(C.st !== "ready" || !fb.api) return Promise.resolve(false);
+  if(C.writing){ C.again = true; return Promise.resolve(false); }
+  clearTimeout(C.timer);
+  C.writing = true; C.dirty = false; foot();
+  var api = fb.api, s = O.get();
+  C.rev = "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  var payload = { v:2, app:"takkaya-fo2sh", rev:C.rev, savedAt:new Date().toISOString(), takkaya:s.takkaya, eastasia:s.eastasia };
+  return api.set(api.ref(fb.db, dbPath()), payload).then(function(){
+    C.writing = false; C.savedAt = new Date(); C.err = "";
+    if(C.again){ C.again = false; foot(); return write(); }
+    foot();
+    return true;
+  }).catch(function(e){
+    C.writing = false; C.dirty = true; C.err = why(e); foot();
+    return false;
+  });
+}
+
+function queue(){
+  C.dirty = true;
+  if(C.st !== "ready") return;
+  foot();
+  clearTimeout(C.timer);
+  C.timer = setTimeout(write, 500);
+}
+
+function flush(){
+  clearTimeout(C.timer);
+  if(C.st !== "ready") return Promise.resolve(true);
+  if(C.writing){ C.again = true; return Promise.resolve(false); }
+  if(C.dirty) return write();
+  return Promise.resolve(true);
+}
+
+/* ---------- public ---------- */
+window.CloudSync = {
+  init: function(o){ O = o; },
+  boot: wire,
+  queue: queue,
+  flush: flush,
+  signOut: signOut,
+  signedIn: function(){ return C.st === "ready"; },
+  state: function(){ return { state:C.st, uid:C.uid, mail:C.mail, err:C.err, savedAt:C.savedAt, dirty:C.dirty, writing:C.writing }; },
+  text: footText
+};
+})();
+</script>
+<script>
+(function(){
+"use strict";
+
+/* ---------- brand assets (inline, offline) ---------- */
+var MARK_SRC = "data:image/png;base64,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";
+var WORD_SRC = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAABuCAMAAAB1EBs/AAADAFBMVEUgYeFpoeRTlqdVreUVFhrk4PBca+GKmtxe5OeQ0PVamLgJof7nrt1y4PTzzvsG1fEfG1xfd8ij1P7439AzUpsjVWBXCRJSa6BcW6qUlpqcsPT5nX0CGeYMo6YeJWoAABUlWqzyr5lXC2rsqNtjLpGN0fpaY20pjfMA/wCw5/LQ1tUfJ5InLIdVGHpUMIt+4PyPWKD/0LqTCEyGZcnUb6T/nqEtUnswcOuGFTftTmH/oa3/0rrZwrkA/6ORLpGfYW2HfceU/5TUjEM0cDQ6mKhPNd+YZTKoWpj/G1j/YnL/rpgAAACP5/0AAACN5fj7qY+W9v+s/v+Tt/mj/v+Rl/iuqPap/v+tpv2ptvmP7P6Z9/7++ueQqvX/xa2R//+Q9f8A//+M6v6Vxf0AAP6K3feS+v3/2byl/v+t/v7/tJqP5f54+PwA5+mv/P511vF0xvCW9PwAONGmxv2Li/mQ2f7/u6Txyvb/yrGLpPuPx/kAKs5Yp8aJ6f3M///o6OmX8v8AAJYAZ/oAGrU4ZadWprr/2NKO1/52lvty+fxVdbn/1s+O2P5attBwxe6tl/qLufCtmvgAACRSmcZ1wtmI3PSK2v5x//9y1/z+s5mW/f5wpuyxtP0AAKxWpMhy5fv90+zItvv/9NqM2/xtmNWp4v7Iqv1Vprljp8nE//8zgaRuttQ9cLpvhvb+6ur++vBpps9kuNUAOOyLyPBUjMpMl7ZMmLdpltOQ5f6trf7/2MX/6NQCGssAxsb/9dpDQ7ai/f//ycdCVa7Gxsb/u7v2/v//M03qteT/59UAAMlyuu91tvLruNj/x74ZGmkAxv8vNYYFRtV9AEpmw9murq5YnM0AAC5ph8qRmfRy0++Wlv9oe/QHRugxdZLGxv8CAEkBAHADV/Rq3/9RefN5uOxmzP9zyvBqm+n0nYL0oodWiPlxpbru/v8DuP9JZ6/Q/v8AKruV5PzF////vagxZekCOLeGpdjItf4GA090pNd2pfikjfam0v9Radhq39+IquPHrf7QwxuQAAABAHRSTlM3WC4tL18yUyIkSShKWzYXNEphjUoxLjdHGDHiLhtEQDLSODg4hyZEC8rPNkFAQpQ5czM5N0xGQC82O6PZEywrThQeIkEwI0EuQ74D1S3qz7FyTaw3Qo44SLLLcEirF5cOkFUM2ySLVRW7aRYQIWNX9DVUNlazTZg4bDVHJRkQbSk3LkxGS284IU5pjUsrN2hAO0ss5CZRK8NUUDssOiNQQ3OrViFDODlxOjBOOFVTTUsvKlJCOzhUE4lZLxJUNMhSNhJPGDFIcS1UL0hTQjVFNTJNEzVAUkJXFDY0ORI4KzUYNmcZZ0zj4TYyJDhLJTQdg5o3MmM7QmM2Nlg6GGQ2GYhCPQAAP+ZJREFUeNrtvQlcVFe66Ms8OCSOcUhMNOkknaS7T595vON77973Hnuq2lW7BoqiBkqKKoaiAKECiBksUCaJ0EwyKDg0rUCMRon2wfbyREznxKMJTq1GbYfE1ngS45BE875v7RoBgSrKc37398snFBvctVfttf77G9bwrbCEH+VHAQn7sQp+lB9B+FFGg2D8sS5+BAEwWHlWqzWPJStRDo48PEiORx4Wew9db9b9h96cUQcf5+xBc8By9uxKXUAffWAAitq71xyEHExPH68s3cqzcNm9KGIdB/zZfK+1clRlrNQZfUBIj7mVYSoaU0xEAj6sq6uD19bI4/9hFOisxdqMzlbTI+5rXDFldHZqzda9k6pw416rWastbs3orDMFLkVFGRkZZqs2feyLL7JqTWUmUwaK+IYyU118zP5gauTgg/iyUeVr4xZ5QUiPq6+oKCx85x34GilvE5ncYaF4WFiI18IfFZWVS/5DKEi33jJV/nrBH36z6+1dbwcu8K4FEZFxldoLBydgwUhKej9iacTb04IpCcratWDBF1vjO817daPN86LKnb3YNO6TC0WpPLIy8DpZcgRauadi2tvTvNJTUVFftMQNgs76iUXFqbhQC1xTHxehm6waBzFrrVoriLYY1KVxCspAW7+lMMuS7PocgQp5V7Ilq3DLzvq4/cYJSmrZ5SkpSEm2ZBbu7jKZj48sShdRqR+jXVTJkXGB28kLLSVjXUtfGalzg2CO0DPU4xBGVVE2MbtGoy5dO2AeyMj4Yun8KDpqVkREa8b1AbO1OChjqDsVX9SVZeEoBoRSB/vR4b2c/nJhUav1kR/CeMpcFjnlksi7VcmZM+MyLowoakDbqyIt439thttyK+CaSY/fncyM1US9ZeluELQRyUx5+Hs31rx1462QyI0bN37zm9lNlyiuomjvhKrAPDCQUVRD01FvNzY2SiSSksbGmfNpmp5vuj5gXfnTQDn4Y1Frlh5qVy1ILEPvwWcJ5vO/YykROGhdfdaRurhHsKx7YKrv9ZS0ZmGQlfVOVonAUwyVnBlZZ17ipxTOtlaoqEtDa9bcEGXhmjVr3utwMtzW1sBBaN1CWplcDMv9zVs3SBP1mM66QFiZsTWZsQxJQi25CEKddvzPt9JabKqho2ZKBL5fbbPZ4OmAV5ua54XGCJqOuG7WGn8aEAf19ZkqhuGdd+l5uVP49B019JCgZqjMrKL4MX2z9D+ajmRyrpIMU6monnP0MBalP1Zftsj3GTlr6gEQRtzFkIVJjmxNDxgEU+ToVs4dolQ9pr0eEN7XM5aslBDbhVrJexRXOK5GMC4xX19A/0Ei9AMANrWaEwQhOVkQOA6ggD8ADDRtKtZO/q51kfVZTorhHfQVgZvSp6coYQ+9RmAYfVZd2Rg3kW5uPWaBki7TTVMrCYWXnJsngMo/Wdmp9dEJxUU9KqZDUuuny1OdTHJLWZAgGEY1kaqw7JQbBC34CJYhSrL0jezXpy5H4evoZ59nUaSUcUAAm3BzPt0IzwIDTe681LFmGKRjeNrs94an9Vy28AgDL5lGL75uneR9GyOJWRDu3hCoFF7S+Kc3ngnuHqb/SiJQtdwe2qlmVCdb44+PQdwxPcNIPr0iYDum/ukNvPEgSjo6fSYpSkJncYzqcqXJW5TxYFEPR70jobI+P5oNZ75+9I2lJRSAwAUBwn4T6v1cqmTpG+8ePXr03XfPfA5NPhtMgweEdC1YD0sWlfpXiaGT7nCKaIRHmgbjSvNNOkrC2xh1sqNjuEMqNYCIr+RoaHj4kgX/WzhJb5kkCg/KTuoZtZOWwPM8nX7qg+A//wf/QJ+XULXCrNnQPFlF5hHF6+LKKlwlpQhhUyopsfsfaDqVq+Vnz+OhqNZb3jjlbFGhCkEI73af+0IqgpC8pW5l4BqhBVp5D9X4gqfczynJGmiiMo9pQBBKAIQD1xrSQiRXB8NEjfAoEHTF1+fPl/TDI+8ECAgC0gKQ+6X4WqCREiSahi8l4zmNdEbxqYn9o4Nl9TMpteOcUMtPp7uTWJYN9vM3wFs30rRQy62B5tFnlfk79MaYol7gYOgulBRG78ifQklp+N7B/5wA7O65mwzWod7sBcEkgjA98ZqrWj/4FQFhd7Ag5FK/6r4qtvK1xKMpY4KQknqAXbwhex/Km1OTozVpg2+MB4JuUfF6GjBQJ18aliIDGtL8MpmsAL/gX0HpFY0GWejpsPCMTXibzjBPpBR05rpMinHWCLUC3ZbEJg2uKM0O7gayv27/YDnbkJiQSnHvvQUkHCkz+9VqWWUmRV3+GV8roXfksUkb204fDbLSst9o3jG3gZ1Lf6IGEqCo3jJPwOoGISwx73z27ezDi1gXCFumAgIbezj7zbDzeYmvU5LfoI+w1xM+fuEG4YnSKoVbqoIWmeJ22sbPxgFhpTUj6iRvsyXf6wBVoBExuI/Nfx+EAIEwIApSaa502Mnb+iVR72f8J90EhiFLxSQDB9sSEtm8tvOHY0pzFCOkQDEZkcli9q1a3Mfm07kUN2+IojLjzL5lX6iDkkpA80jouWzSjlWHw0oVQYpMdvqZ87cH2bwnaI4yvKVmZlbGH/QxDcx7BIR9ClnV6UPsVDSC6CP86rfsodPQyvvyEr8kIPSUaT0gbCFRQ+Pv2SdioAUKSG0VuD9nQcAik702HgjG9GJTlGCz8ZcAA2hqDUjBYgABUChFBmQ5cJHFBYvxP0Qb0aFXM/17ojIujNffmF7WZWH4ZyW1koRBdvD8mR+qviVXKw1Y8F1VP5Seb2OTzqWCehEYVW+RV2Mn7O+M1DN8DZREL786eP6zZqynIKSU3G9O1Q+yVS/ksddnUdzPnAx1sjLO6O8jvJGYdxs+UcwLoQChm53xOZR6GEHYNhIEdBZTUhGEb3NkpTk5+PFyxDbJCfTu4B2KN8cBwXjq5ktv80y/E7WBFEHAF/QQ7hd4CrxfQBAgJMBXrvRess0moTNuPdo8GK2Vx1SMYzbF04ns4LnmZs8zR1rJhbVHJn5Uq+7sq2KTaGjujzgms8tHJVzYmUWpOwyUkDD36gfnFVWBV9II+VYRsyGp4QUROn1k58FRIOyT5cimBMJ+0luUmwIgHIopGB8EMA3bFQRS8aEoJeogYMzvyxRfpm0EH2FYjSAYR3bP34wqUduS0UN0N7W0Z7ijSSMTORBrtUDTMXsYWWiSkjMMHY5+hv9DUfEja0AXv9XCcLRAHelm1567c3rfu8+ggNOTnf0ufKPsI18TyrvkrfvCFNkr2LkJPPWshVH17DzoVT1f6BmB5qlfd18bPH9HFhIpvZ2WBM5pbhNFZVVaxYLM6CO8hyCkAQjf+oDQeTDI8FEEAR6OfWmJ+wgIha1jgXBaAQ1xOuafl/7zP//ud/iNr4HJ0qW/izlPQHhPzY0CQffgJi2x2fQduQZ81Iku6Lik5yhudrPMC0JBTAml0js6ABeNeJpBeg/USMUX1x81BLvXVKFinB2UQOclnW8+/cSObpAdO7o/+C38gAOU35Kv8YS8RzzY0bb9zoZBtntPiuRZtbd1EhK09RUQ3ufWSp5qyD/fnJMTI9441NXS3wUmUFekfn+3uFQR1sYmngN1JjCWFtdQwggQLs4IDQgffv6trAp8hHFB+Dan+c217JRFDB9Hg6C7YKIFW384KHuiDqCdO5wcVUupkk/IFc3gmRSgc9LcfCJXhX/Vh3eQ09BTyO1ItvUfi8jY+wjL0AX6+lkJdWQHuyLmzuHEp6d4Cw1Xl2/4oXlVXlICz6HC3uqxDebITAYajJo1yC6WKbJ3/L9Tr68/36doXtXXECWhOkD7FJoI7UatF4RsWcG3Fz8MEQgXwS+ZSCPIchTn8xum3qG0IxJNw0gQQB+Am8jdE60CPuY9ThWDz/7wsPTr7FVv3g47/f3tNzcczo68srAJCGEo/aUmqcuP+K5Hb1M3Lsg4OJbHaIxryQR9zfEJSUmrmhWHE9kV3/7Fv/7r3z3//L8GLH/xF3/31AuKvOWrFIrsaPavtqU0WRj97ox0d5S6GyzDs6B60pavaq46PMhunGptNeSv+iFn+52GwekU0T5irfmAkJcNyjKUIMgmBEHWfD4/P+Hdz0DC3ghK4G1h08NzxwDBCHaBcCAdakKNb+ggGDjDr0BbK7sT+/LzsKsjqW+we4UCWh9sBvy/PnzI5VMampw228yI6+ljugi7kxnJPEryFJuYrfgBQHgpVZiCbKPzAYSc7d+ya6enSIaxk9Slig5mbOHQ/079kN3xNRjbQXbVM2FYX0HUFb7tszMJaflQVPOqJNA+PM0zmVvPEu3jCwI4UJ8fCiEIb44GYWVxSzJTYkhpBBAuEhCS/jtfG/wISgoIGdHoUKsqinyjBi3hIDyXPODw71IyRangiScKYkeDaFSeBrl6jW1bjAqjCVCppZw9oh2BPzhs6mNdY41CkWFW5x6q8QN2dZisCkB4SpjCTdSqn0rKX3VHpliV10dTwqdqasgdAJnBGaEWSlKmr2XhuUEQ/m5bLd52sPXF/4+0/A3gv72ZuKxGoO5Ce20RO8+0Jk/UkA0Rz+cfsr8NHoSMFg8I+LFvp23cNyJqWJnRogcQKB8QwCymTnkY2nBJzVXU+Vj0JdejJAx/j3QhgTpoclK1nKMJBxYcDmjotGvXrl29iihcZa8mxShJQGFo6tFTjD6c9DggCU5b/65W8+iepYOdLSpmqISamcjGwH0SEKhzr507/9HdjyYvzz777EfPnq95jRbUCUngCUJt9CWBvaE5r7eoreul1HcFip6bt0pBQKD/jQq+mlI5LiEvf1WzTHGmm/37bdQ8CaOPuDUShNsKohGmBIJ+UiCI/QgeEAR64Y3Z06atCVaG17xz6RLF9cad9T6zxfMlNvW9XKkrVtBTlL4He5GryzeVlzvC8xuS5s79c/xansb2HVVqXIGj5hIOy7nCB4NGb+Pn37SOchOO1xWq1E0lKU8m5l1sVtz5vwgIr6UGaxcICBsAhFVuEC5Xugq1Lj5GqWuSKXo5RCfwHEcjCPRPFgZRS9PWzLtBCxyYhn3NiuawbvavJSlNEib5k7J0oz8ISyG4DiEIpeNoBBGEb+HWCQhRvFo99alqvVrPs2ssruu1qcPRCqA0qaB1NYZwjUGKHGwqlyo1Zza8S/PJ9Lsb3miPLpBDw5+Atg8PNyAzTvAQkIzcnmSbQN88PiYIV0qoP23MO3d4w76abjYKHlqBCUr6AQSamAYfELpEjWDUxkN4As0HTsR5sB371iIIURJSW+qAK42PgqAkL//89oufv9vGHmhMyS1h9C0ZZEaptqjHA8LigimbBi8ICtnkQQCfRTWFCa1kEqhKXxnjBsH4325G8YxT6lLx94CDcGm4Mmnuy47ycmc5qIQmaXNz/FO88PwTzYrSAo0GrYFGGpYYHWbQOIGEJpGh7zo4RjK/eKSbcHwngNAhARCu5SclJeWnEdMgMCp9gJKs/zOM5gkIUGEbHg1CEniTEJATEAA5SuVTYRPNjSVnwDfD0QhC3owVK1YcWs3+HkCACOWTspEgHF1cUBUyED7/dhIg5CgICPD5qMu9Fa750+8EKm9Pm9YLUt/qeXJXZoCjmBwrOoqGHhWj7zC8HN1wLS8aQACFsMmhkRYUNNO8UNMsKzihkTaVl4MRKT3QwPZJm6SXwFFwkWAIV9tm7jQbxwZhT/dyUeYCCB9B/H8sq6ura+vuL7aAfDGm4P9s+SQyMvKTyK1buypPXsZ29gWB9weh3qMRvCDUCMyf9R4rLOxBmTZtvAns5JQerNveY5cpBGF+krs/4UCqCELnGCAoIg+FyFkEEGTZ4/sI26tkivNuEDJPmnYW1dfXuZeuBCC4vKWorCzSM0P7p+YFjTY+PFdsyh6uFjnog1u/NrepfNMmalN5NQ5Gx9OcUKMk8xGqN5UPSZXZ+VfZa3lt4UACWge3w8jTGSN6GPcW9YJpkFDDtEdEELKKykydrVqt9tatW9qJpKzTZGoFEJ5LHqURMtdb3WMaQ/4gNAAIn2JJprIyqC6ytse71mfsw7r6elNR2Z5MAgL94eoDq1fD9wE6NWVPCYJwXAShwtuPkIMguIehg5mqtkUE4bcuEPIS3xwx+ugB4QC7YrvCRyNkVpoWX7Batdog1nJBpZrPDnid++MZUf22atcj3aNCDmZ/hc9AH4SE5ZtUKkc1OACL42sQBIUCQHBucjZJ5du7867BWavDpdUU5RD9zNwOHo2Dv0o4ZQIQmiS1lGcCIRw8C83TYorUTn8SF0oYyeKJMQRXnYk/nzxl7azMovpFEDYoChSHJwIh2wNCZNmtOKwuFHK98Q6t1gdxpnoCgjp6W7Qo27oF6iQB4aA/CGlnqkIKQo5iIhBkPiCcjDPvTw/N8kXdAESOgoYMN4Lvh3Zh9txXX3nl1T8/Cv5gtaNcRTSCRjoLQLBjfHAJjIVUWqAIuz/3n159ddnacOllirpkICSAceifn2EdYRoABIPF3/ufjSC0Lpr8ahmAwewDQnOBYtW4IDT7gGDZUqZNn/RSDKDyePx6AOFZoZZ0vaSkiF0R6Cx+0joKBAgfS0MGgqxgXBB+z6447QUBIuf15nRdaJZJn8rYpe6/JxoGqZNR3TO8nP8q35jKSxbYNdhPtKncARycQBDOYQ8C/oVMXLKfk/ASySvLVoRLnfCpXcYhmRHoAb+PdhBAoMLX3H3uuedEwwAH8+YlAwhlBwOAGUDY6QfCuBrh/J0cFwjgI1h2lx0PoLqMuoO3EISFQ00oPfB9BQ/esyC8Zv9Bp7yjCtm326cGwm4PCPi4j68R2k7LFM1eECrN6aHhwFiMwzZScf4BWPtw+/Tl116Ji0qI5haQZq8uVzmw91D5PCfMIp2I5ZuccHLB4pxcVVFCguTVvLahWNAksSTq+O6e2jbNf6pDemevilGPEE4NjpU2kEoz6uLifUCQNY/vI9zJUZzxaoSxR0Ee3TbmuExKbSkRO5ZKxK8SC4F3/2gQpqoRfEGQKY5OAEIV3LrHNFRaQ6QQtBnT1P1iF4IBoj+nNDyaZV+JfJ6O5mYTEMAjANug1Ch/wQk/x7nMTpW+GsPHxX+ZytM3/4/UV9k89C2Im4AqBCcEFPs+6bq9oBHGkJKl1oDuQXcBTIPLWTwcIAhlgYFgPPtJJjVWN4Z+t9iz6A9ClQ8InYHPUMrwAaFqfBB+z7Zt9wOh60JoPATjACiEZA15mDVOhusYAg7YV4Wb13mBtpOuZIdqk8NgkNqHKX5aLnY2qsrJ+IJMPovfljBL+Cf2Wt/LUgelCifzGHLvqdXzbvqphEWmmbmZmVm+cjkz8+SeuOmBeTMXtnpBUIgg8I8GQTYFEBK0EXv0yfpkIuQAv+DAsv6UccR8BH8QdpsCzjdwsAxB2OMFIW3j648OH9u2K3xBiHsiNCCYb85XY98yPss96PI1JUEo0CaoOI6S/MQu2gbwEqofXgpXvTituroauQBDoWy2z5JQFK8S+uAN0cQ4aLCv2SAVGAk94PfxrBGLK+Pj6nbW1e10Sf2RIxER0wNrHKP1iMc0TAyCAkFggwUhPbL+k61iX01Ly5YtLfCyG153Vy4eNTElDEHwTEzZMuGS0lFyvKzFA0IpgHBmHBD+10iNACCExDSYMWSIFQcLoCkhKuxjrw2+9rxUSgu1QAI4Aw6wDeV6FWp3lUpf/iJggR4FcFAr3JBIXouFKHJukzIc/AuDRgkh5Dfq/lk3/RXkSrKmvhi+XGIutmoDNaY6a6WfRjj8aBCW52+YmkYwHnwQ78qXgS8ZGRmdps7Ozlvu1Tw+pgFB8DqLu4q0ATaMcVFZpBuEGQhC2MQgHPaAsN6qCwUJuus0b3OIfQgPsSWl0i+7+2QFEBzGn4cne6FSaaiuLscF4uIQMPxUvYidDoSDWcoFf2n/2+ikaJyhoq8lKkFqj+VtqUsGRnw6I4ZlPoKdBwGvpt7p5yOMA0I+epM+IOzuPB5gdelWHtdaLzx48ACTQpzau2TJkv37fVLp+IOguD/DC8KpwHS1UXfKVOgFQTEhCHjKBn8Qpk6CtqjXxouuogYa8opdKVWWhmnkCk1zs/150AmzvwOfAFu/3OkAAc1A1VJ6h9T+C+DgNSUqErlUOiQF36EaQEITozQ4R7qLoXFndJF+ICgmBOEzPxACIQFBTU9PP5hOREe6vBJ869vfNChKfTRCzORLwivq0q11HhAO3VcUNI8Bgs7HRyhVFIgg8AhCa5l2+vTp+9M9n5T0vj3yUDwe/UmwMylZatDINdIOFVVtUErlGrlSjsOLGqX951ztnHt6nJQGvoGUTFJBH4FiVI4OoVb4BZyMCFU79eUOqQPChXKcrqS038NOpb0hByE9DkGgXSAUjAYhgdgO0UfAjgaPRtC31EVaraf2u+srPf1JIj7HIw/3Hzx1CjTBflJ3xlHP3HRfEBQKj4/AVZjMWq0Z35U+Cdn/5HStNq6ogqx9RBC2y1wgSPynqvmAIANWXCDArZtMZdg/3ikKyejk++pzWFeHmaQ6i4u1YyQYKQbLAIpeCabdQXEdBrkSHnIledDhb8qFPKUiGIirYCE2NBgcgAL8jUpeCKeBNiBzFjZhYIFXgPdpvgPb0Dh/YNwnwRho2kB4RPffqveCcKdAsWHyIGRlFBURI58xCfFWaGeZdq91UfoYutcXhKoCEYTaVAvD9YJXkUFKmkxZnZgpzWTKcoePCILXNDwChCoXCAIZfXx794IFEQt+/es/TCQRRJZE7F7SEj/SPVtp+oO6P9yOIPToKadGKpcrDdh9hP0GSo3BHg5tXg6kACtStwAKSEKTGFzCr5vIYLXD8FBFOURcsCthQDeO3k3fD8/NKZS9LhnvsdkL52mtDyJNlSc9IMgLmvctfzQIYBoUrqihBkAoLNwdsTvi15MWUmMRf4BAYWdRa+Qi3Tgg5H2tUFTliCA4GVVhz66l2C4L/rBg4mLwzAW7t1RU6N1L3rbLFBOBAP7knQ2e+QgchxEuJ/4YT1wn4DC7vt46IsPJwPxGGx8LjoHGDpZBY4fm1zg26cur0R1UwsOuZygHGY9SiiQAHag8yN/FlfI4GKHahMbBoCERJHmfjaevPwqEgZVWs7asNcN/UHS85wb+++ZNVGumTC8IikeAwLuiBrk7fMRlcSQx1iRqa2TNWTKHdm2p9xmq9Yyolnk0wtfNBQjCbwkIFGmZgMrBxqGYEpdGqAoAhCg+uMk9qh6tbsQaZdK9DCBINaDXgQil0u4APb9J76gGp6+6nKFedIgcgG2w2+0G0Yzkgk5QgduAGGxSgScJMaUGrYsq1g4/7bH96l07z449YGA1Z8SvX/CHaYW7du16551dkxFy2tu7Cit6L1OuGUqH5TL5+BpBCe63a4YSMwWhOEvWlsqykUkgfEzD1xoPCLnBl7NnD659PASt3Pz1uCCsuK/waITcxj2WgMVJcYUZK0dkQiDBI5gGaawlxaJRgp8I2gFig00q0PUOB8WUu3QDnKSJjdWgr0AcCiABXAcCTTl5cdil0mGVahhAUNqJk2Ady9+zxtd/sTtrJj4F/vOCJpVYj1Mxag8IymeWj+hiFkH4VOinlycdVha4QKANwVQXikQi8GqSt2t9XVz6I0GQu0wDFT1rj6skJ/k3eWnc87s9ZMnbdvAExwDBd/SxVFElgsB9l7ondzKyB8X9S1M4xb1j8nflV2ZE9au/sRvkOPV0jkba/uFfzlbKSRxAGhcfe6IPlHZp9Ys8zwuOe4gEiKOcooAXAIZElc7qpvArUvkcpxhukM7F4tEgLIqvb+l1J70T5xFOQnxPs/FRLhCq5M+4xxogmDb6zWKu6Uu7LS9YJ4KQm4rVMLkq85em2Xfpj5zJakaVeazSf3q2PwgKFwhzSMuItb5nz6RbCD7dnDmpxEeAVlYACF+OD4IcQHiJr00JXKgUCQHBPMJX3GXrD/8O1AA85LHKmEE2L1qmJO4AedihrR0QUSrthupkzKsGwjuq7XbUEGgcwJtwEFcBGj86P79dqjkBxkUO5ztHjUWTnsG6nUMWlSvpXceaNcMkx+gkphTPnu3+eSOG9oDwpts0nLzvBqGogsN1DZ8NsqcVinVH17JPbQumujzVRnFCE93Eo1Ko1/qO944GAUxDypSkthE0Qk5VVfOEICiUh/PzE1JTUxvhH35NSsh5EpI2aSQI5gjwFTsICPh9O//a1aTPMCgkwYCjHBUCOn/2at7mFrXTgT6FAVXCiw6HGE8om9rYa+yB++BLEuticIC3ODJs0MWZKi+70+vtKZGUuCTgxQY4nR2iBuWXectptUCrqaxWFwhnO3dxTO6elMYP2R2lcjlohC+fdNdBY4ACb4neJnAplJBFl2DeLr+R/xEgyGaw3c+QksRmaZxs6/g20jMAgqxKIQ8bHwTZOsXmN/PTduxYvfoD+BeI7PirGEryDvgIplN+TWOdhQMNGCso5RA4xqRdu5p/tF1JepSUohtgUIKLWC3YvKIGJSC1Y68BBpYEIbAmM1iWXfs1XOUE/uG7ajVPZ/iDYHxQdnImxXBier2UKaQM5J8CENoVmlJ27W2yILHXPf+BJBbBtY9R7PIz7QjCBztWBy//8Pc0PR1zcp27gsm06n0yBPn2I8hPKEoPLRvs/mD1lOSDHRvZGdDK8rDxfQQ85WhfcAugE6cTEN4eMTJWTAMIUju0OrSgXCFnr1798zBEAv8ZqinK6UD/wOC0+Qr/0G7HfiSREyk5WTk7jb228Qy5DoYe36j7ozLS/ceQy7LKMb3eQpKxLnXmk9P/JQj505/+5V+mJ+QDCPLSHeyHjSmNQwxX6E5O8VNzy0wGe17pvobv5fKvo6e6FDpteTddI9Rys9/iGC6r7oJxDBBi5CfWyQ6xIZFDE4PQJgMNpGhfEYS0NySSRGrc26ZRINgweiQKQQ43c5Vde0WJOgAEYgYKXEW78ruHvB8INgd4CUrsY1BV43uJxCRde7rvjJyAIJd/F97fP98vRDE+KDqmZ9QWGhPjTafp1Ylrg5NB/GaTDrcrX89voAXqWQmj3+0Ji63xQ5R6jaQ29QW2b197lXzF1CR6bh6b152QSlFXgAR9b5E3mVane6VT2vfydeCPRE+xqEOHVrStaJcr1q2bEIR1IFU523OIyEgOnUkl/DgRlrcxTNQIJv/YfoAWbBYpmoYTCEIb+zT71+d+/vzzP/n5L36xcNhBgYtgtxvsD12OouuHDZSIHXuWGdVw7MJfLvgJyC9r8q8+nY8gnEAQIH5U7+r07WTWmo5YKLWjRlLLR4rp9RqClzS2L2xz8zp2cBaFvWszvfkRVpZtBdtQw3F0Irvjs3bMLbLdXV+TT6LjPrP086O3V+Szy+mdlPq9YTWVWRm/ckwQQLCg7e6G8bmSN3dPjizHR/xOKHV/TLzSxBphHTnN/W/S0h5JkqSMBsEoggANR0DIQRD+DYJ1iBN5eFFR3EMIFpV2h0iAmnNHDt/AH4m3qBcEtw/XhyAoCQhKuT2ct/W2+sSPxvhKT3q9FUls0toV8pzI7dvfn5xsJyLb7hWZvP3N/IanJLW571BUb6VnypuRzDW80VgrSehjV7wRjfcPdRZolbkFjJ7szTY26aV6ijtnwXTpD4wjQWj4XulqGVJY4MWs87xvHbmQ/OIEPoJ4ovueyNs15D79/7zOe5pLThMQpqGzOAoExoJ2gZiGnB0AwlxgQBQK4sOHOAxhcIOgpjwgIB7lvg6ceu7TT+d/1u42DbG8bZovCNoiV3o9CabXW/3l1zINfj7l5ETubk9v5bXvW8t2/5oiCVNaOr3eyH8y9eJAh1AbTSexba+faFe63ut5t8Z7FY33NzzB+z++z5vy6xlsXk1qrVDDM/qusv1jgyA2ovtK3obw/90j5OO4Hut18nV+zQpO+0QgyMU4r13Zjqxubt8Mj3v75s1wAF8+B+THZtexsj2WmIbRIKBpYPRKO7bdOrkydgUo7Bn08yg/Xzh7+EX0AaTgMVS7TYPrp6BBEKrLa1XfOFxJt5Qv57tBQNcRfAT1NB8fIV0baWG4ZyW1QkLitfzs7e0ievKgHh6QzfLX17IbEwQqq0NNXV7vs8ZOF1efBarnI45KpfvYfHn2xRNYVUqsrXasLU/9kH+e3zdvVvr8LocXUtEo7adnsPlQ1lAWQw15A1UvCB7t0U5CKNI05JKboYGU3vLgr6Jsxo8CFxbLI+0ovlG80PfjgxBLHu7s27ezJy9H8eXMqrzEMFf4eHZU1AAgKMXPcGIFOIvR96OV9mg7fM1xorNIQoARzqIeRx3s1fpa7HfUyNGsyGOSroKzqHTVCIIw37TS25OE+TadazC93rW1+9rblUEKPt/YTl+H5V8dTJDUSshT6ndX+zvXWxj1ezeABFA+bP4OedhRn+o4OmYtHT36iAq8fTtsu7w9LJrtDiPuiCXClUxrFAhhgbXMmIVlh5FLjQNCI4CA9f19dF4wcs0VNRTWjQ4fIWoQn2KoYuwLuCj+hk4ARTkcGENU6/046H/oQHhcIIiGRTmcd+3pwc+U7jdj+Oidtqgzb7VgjquUnd1s3+vt8u3bS7dj9szwgNNtwtf2r49+vjaNTUzYBtq6BMN7/xV2VszNzt24wYM7MmsuZm7OSwpUsNLE17yk6Eh5++tJaRCgzC5huF2dYmJu9+hjWGLDaXyI2vPzQiD5m1HvX5wQhPbXv2KXByFzu4dEjeAPAvgIEgwBCAbwuMWmwRMU5jLc9jkOFVNeTSJJf5Wgr7a7hp3Kq6Ua0SnQyEmHktJlGhAE2tuPsHdnD8dYSHq9vGzQuysOkIipLRg50LY2P41d/gK4AcI5J0NlHtH6r7k1RtaD+uE6ZgmYYJ8+kLhx7vIpCPvVmfbNoCx3HKEkH5O+K90IEGLAxhccWpa0fMqStGxGwTr55olAWLdO+WV+fkINHbjUdIypEbQvidMRRIWgBH37dNLfRhMMsB9hEzoJdsKE2suBgHBIDQ4n6WK2E1dOc6UNF46TXkXydpyQ4OlZdKfXS4lcDa5Oe9jaZVPrdcnrO5DQyAEHl9WMvn7nohFjGum30DNVW+g5XC31b41ngqkwjyTkfXVms3zz0TQyrIGh6oWxQDhxiO1OoKcoCd3sh7KJQdBsRo2Q9N+FIDdt6Ri9acvKzopX+G++U7raLxIHnXDMGTxEh8NZvglswxw7QjHH4dYJaqF6DoEDB51wqLqaePVXdkADbdaIzhL8r9Mm0ANeB65lJmad4BOS8o4qN4cNsqtX//5/BSkfzniKphv5WkpCWyhGP1Q/egLewfj6LD3DCLPpVIGa2u43wn9J++ozACGsLw9sQ5TgSaZFQBB9hBglBBwzlv32V6opZrHBQacqeCAnAUL2V0kJPBVU7qE5WaNBGCie1d+PsSC2nsYujY6+InWI4hmGnkPUw5yHel6tVvcLDuTA1e9IZrA4UUHABVYMrpXjKCS4D3JxGHrAL72eQNLrDYZtRhBei0sNWHAcB74luN8WYPDsx8kMoz9WFzfG1Mf98aZeoEQtNNHP7pEEn8dPouZAI0AspDwdzf6FmExrizbdf4YSaAT55hMzln3wq1phSlKLw9AY4zw6fKSIaXCDIKCu//TTT2smKXDqp3efXXOPUr1tGmtiCmoEu2aOyokD0A49zjQR55s4XsRxaPL82+dUf1PtcDx8iBoCjQUqBFQam1Q4gxmnLDSdUMYKqlhy9kPBlhrlWfWWHt+SzDhzUxpXswfCN7cDCE9JppBej+IEyd27Fo6hZma1xo2Z2DF9b+URsp8cL1hufPSpW0QzSYQeeew9rBFPrqFrMJkWAaE9vM2dTKtFBOGUHwhKAgJErK531wQipCyaPkLmIyg2T9iPAG6ZUgRhlqAORhhVYcbAiNQItMA47WSwwVmr19hxnlr5phQy48gxx1G9iXEZB/j67jt49OFbaTAAB3qGci10ICfDBdrBXFAqcbobeJe9O83eiK5QxWRZML1erHxd+2eDbJSECheXnAcuVz6m6WkSnmG4zPq6R20jlG7NqN9KUGAodbACFc0lpH31bvs6OYDwe5JMK/kLrdkz88FtGiBqECevGrhgy+LmpFKNv8XRx3FNQ6oranBpBD64TUH1XYt1o5c1CA9J2z2kVN/Ypc5NL4JroCp3VMeCQ0ie++o5pNtASiwCMqGEiKFcnMQGoSWZwVJugMqQKi0UwEQuBkGDNwkr5lBimiQpTyY2DIMaRRAEapbBMyEhQBEEnOLEzRw6Ms4OoLpFt8rqW3ozcWJosInnMHUOaIR32+Vy2Qo3CFu02hEgYPgYiyCk4OTVYAuzkKlqH04QPrpAkH/pmc6eNdRbMfNYxSSkl0hF1lDWyfpFoxY6TbNx35C206goeMAJCJvKqx1kZqJhjoMCEhxkUgJaf/wGtYEc6LHXkZwEKDjxUBmLS+NxYFL0FT3G+yDubUCyqi07DcAgCNvQ8Qp+QimVnNlTWXfr+HhLI3CWbN3WiIi3C11VAHIMRKyVY8dGHHsPZ+Jq7WOXL1M8yar21evgI+SscKXXS34/fvpIENb5gKAKh/cS6R2qmJT0HsvKCleRBS44MUU5IQixXhA4KvNkXeXOuLJ6kiBqXKmvJNIK35ExoyrrOt1vI2PJdmk5tK0D06iVk+xZpE/pv8LjxFAvVjvsBjuZzk4iiGo9roetJhPcCRsaEi4YwDI8JA7HiCmLJKvaFT8QBFxtEHB6PZJiLzm5JLMioqtOa9VNsCImXXs2vtNUVI/VVI/14FMhYuWQw/pRh62t9aZcVzKtvK+yAYTtBIQ9BIT0MTSCzLPS6VhRXWW9q9LJuu/K8QRK2rmzrqiXc61r+BBAmKiLWeYGgczbbS27ZbaSXbsnEqtLtOaxlrzhaIOBkFBNUdUOkQRxiYvSvlBgBNAJlMpRjXMTMSFvdTWuhaT0Topf6BoQIq9KjVSKyxpEF6Hf1mPyLgp2gZDyp415EHO7TMM5KLg3q7e3q2trYLI7YkFXUcZZ7URrK8nyxYOLrNYLfzT/8cKFC5668qk2q/fYewg/4m6Z6i+7QXgdwsPtbSS9HoIgFuwDwvdKMpdDXODCVZhazYsv+DSMdXy5UGxuLfIscJkhk69TTjwfod0DwuX15uPitu3GiWTc2rLirEViGwwafS2YfYNjTnUTWeggty9MrpXMdlSrEIVyRAAdAj0uicWljhS30DUCID1BLvCNigJzgaNUOGPRJ0/7cRMxDQBCw/e+ICRnmerqisrqyKq9sgmkVVzc10qegL0rx78towsEnW5gwLX0kyyyM7rW200gOt0STKblMQ1jguCJGvxASC4se5COa+Qmt0IZF30dtBYVejKmyOSaiUAokCt8QNgammRa6Tej+tXVqM+lBgdodrDxTdHR4SQG/IVQK1loV84BFUBWxatIigRcGY3qIdYJJGBvsvzEirYwpcagdFIqjcFtGaJ8psmOAOFdNwglXaY4q7V4ZWCSrvvphAy4Fv+uPJh+8OBxXM8eWA4Bo26/udLHR1CsKx0TBPfElBM+IOwqsgaW7k6XfsrU5QPChHMW/UDI6ooLSaIMEkDqpegaGjRk8CC6r4GNnr2wY/bPeUyUgTECWc1EuRYjqEhoqZTaYw0U/5PnZz0vD0ti17YrxZWPCMJ336jV00wHHwGCQgkaQUzBW7IlQ6sLUSoozw1prcVm8y0xnaRbzE+kB5qzwFzv1QjK8UG4OAKEAPMjJOhOkb2hRRDuT2LyqkIhf9OzLH794pBUoFEbf8zW/813SrK4FVSCNBrH66IFnsfUOdE4QRlXO6NRKKf0aCBISiWlVG6PzaV4CS9MX8uy16KvKMFj1hjImoiR2bS8IOTFNBcoz3hA2Nq5KMRZFNIjl2zFTDcRkRFxcS0tLZjiNzJy6/sRgWW4Mhr9QChQjA+Cwr0aGlPnmE4F2DK646YuvUcjNCvkE650KpDvc4OQtTUyNE8SxA0CU06WM9lxEevDJtw26hWhu5uSRNnlLhCw7wi8ghdjcf8G/FWqlGsMCy21fKLAL2PZPFAIZKorjlR8w9tmRviud/MHQX7GRyMsCbE+iKuzWGaOsaLsfWsgxBkTfDXCu3KZAqOGR5sGfxACTQxhPO7ewYWAUDARCPcVMvlhDwhdF0JUhcVbcASSPMo4gb3aHt53bRlP/+eEROF5HFjE9Hp6svDNQEn+KziDdqdKT5IoSRdu4+mEBGHZ02zbEFkJLQaYTmbEUmg/EGS+IJQdD61GOBtxUjVWv0PJr82BglDpAeEZBOHRzmJaGICw3QeEJQEnAMnwglDqXvsoGQMEA0nBi+tk3/SC8McQgZCOWZScBinGf5hA9RtDUx6A8EJCIn8uXiMneTCcUoNUfgJAWEDWOG3a5MrAKQgJ15+SLGMHSerVh1JMsIHdy40v+a17PFgHoZYYPn6vUDR7QLB8EmoQtPUnKTWZfOsrHFOyOz7dGKCPkCWGj2n5z8irFJ+PYxrCmsF0bHaDsLtsf5AgUCIIskcvgiUgtJXKPBlTQglCQjFGkPcw7sM9WGr1sYbYtFclT6Zykl82k2QI0O7oM2qkCALmZsfszAZcLTlH1UjH8cvyXyadEK7d4Zz+seNIEAoUZ9xRg+WT1hD7CNY4aL6P33rOd5T/42dx8FgbSFY1I6Z99nQo7WtWVG0fDwR35lUXCLqpgTBmfgQ/EBSPBwTiJejJ2nipNBwiB03WiqRX+Vfm/s/P5bhNC+7ggnICQbBjYyMaOFtRem7uKwL/T8tftseqGKeY1tt+r9/WGOGfUXUECM9sdIePWzIW6UJKwoXWLEo9T/Dbp0RYAyXtbl0UUC7m/be8pmFfc0Hz+CCAj9AeGhAOYaas8UDA9Hq+ybRCCILRmtFrU3/znRTXvhouYcb9rLY0iB3yurfjEnm9aAg0EC5KfkIysDvKUzBRt/TEXLZh2bK54ZhgBxQJ8RBIyDBi0z8fEGIKChTvbnT7CC0m6/7gu0PG6C9z5UegBI9ZENS4IUBJlyly0SlPfrFxBVNq7bVmVLp6FtO+2gcVf3rFpEFoTQ8chC0eEDCt6oQgyB4LCDgrQbAJ35CH3SDFKauaofa0qxA87ChVYiZm+I8TGukJpTsVqwMHqssdBrK5SfTLwEGtiqTM0Uhzq9XqaSOy9PuAQFLReUBI7jK1am+Z46zWC9ag5YJV653NbsWtfJ4TeJ/pX9uou+LGHRmdrWVlZdqJNwgp62xtzTAVuUxD0leH4TNfHN80KHxMw2MEQUzK7cm8KoQYBKM2YxZvKwcINEoPCZo+9lreugLlCdybAVcuaGRSohE0Uo04baVcAyA0RL9s6FAxqlgxv479Hm+TzB+5Hn6lqcI16ISV1vyMGwR9Vl19kTgoUx+s7Kyvr1z6UnqCf+qcpXMb0ogkzf83AkLvsa7IiC1dZN3UJxNIy9YvIrqOHXP7CCSlo+gs4qDT7jKzf9QgZl5tD95ZTEhvbXGDgJlXm8+Msyz+QMPjAwFipa5jNjVafY1LJ5THGqZH5+0IA9/Q6YQ/y5Xx8io7JfmlHZOt6QGDF8vLm9oakqKJXVCF24mnaHhItnl7MmEMECB8nL6RZCkVfQTcaWlEou4A5SQKvs4sitCNyKG0vGFt/tz8vjz3nk4jxi8nEjzrz1w+ghuE3zeODQLJxXx6xhRA0JW1uAedPkS9f3RiEFY9FhCgmFkShiRgJVu6VlO1+h7DFXGbT/iSN3+fnf1GWBYlOR8WdvtvNWAtnBhTKtuaDNJLon+gcW8BOv/mqNxJPiB85gEB914Lkaj2fGH2A4Gn8/vooxteP9/WIGZVC054MlWN5HD9vM09DN1Sdny0RpCdPhQqEMSk3I8GgV1xOse1g0voQTCeuo5ugisVrxQat1Z1SUNaF5NoNLfn9w12d+94JfFAd2Lf3DYNzmfDCUpNZNtHfawd8y1qDIZqtW1PxOiuGxcIFIBwVJajeIZsADprmzroeV0jcyzN7PIk0wrH/Hv99PL8Z+403xFzKM0KZudcsrhX3AB0laKgKmwH+9epKUMS3O5vv7i6u3DUVj6hAOFz3MFlXBCeeIwgYOQwn2f039jFLb8NTXqGKu8gASFIaRt79Sq7jBV3iL42+LLU4cT40aCpVtWCQ+HaPzb3nhochIzRvtIIEPYlEo0QGvn0rXkclVl5wT+ZFr08bwPZ04mYhn8+99HPPg5A5n08b97HH/9s1gJx8uoGRU7BG93s/7ONmi2Bho5PHwlCVc6/Kwjbv5U9NhASjGbT3/SDjs91bfnd46QYlbMDHUipMmztVdwffNnTT19jn2av9oUppU1gCJouoToIJxsCazSG3HA1I4m6Ocb0MR/TcMYNApn6zYdAJAsRBJdGMO+Ekv5GQi2dm7ZUgXs6sVHbpjJfupaLSkMQFNmJDU9JcItCS8utESDgPYl7OoUEBEWOLHv8HEqPFQQIHUy7+m16Ta4Gw0DQBeHQyoACbgZfsCM/Kc21yqghqS/xCroDPYBBLZxAdm3BvWHv8diDMNbEITcIfyIaAXeL/y/bQuQecLVkvlblH90rdgo5xlCS8iuIsi6SDUBjprajeiqNGgGdszz0HHnGsnUvuUOdd2/oM4vJ3tBuEDqDAMETPpJ9H2+PC8ITj9FZJDHMwPrefltyTy56iNiTfMKhAhT0l4aHNaWv77soX7G6u23FDEXY4YuaE8M9zmRM2t4jdbkVBkN4v02IujnmBDIfEMCeIgjnQ2QYalwJN90g6IqhSkveoiQvNaw9rEAQrr/wf/9/Qcjfu36+8EQaOouymIa1SymhRk1lVT5IGAHCUQBh+yFXCt4QgFD1HwtCQnpx3LR+RujAsWQSAxg6HJiiX5Vs0MibZaWnvz762fTS+wp4/i3J6Kvrw0V/knQoXgb/gM4Ye/MSX41AQHg6KRTyj//4j4nz/UH4qXkLLrvmIH5M26eQZbdNPb3VVQgfFfsG2RdSa/cMYWYB7SgQZCEE4TTo/Ql8hIuyx2kasIOruGg+b+Pvkc3CxczrHeEWFRiA2YtlBVUKEMz6UxBjqQUKHOhLNonx5XcdFhtwcPO/PSI69YKQDSDE7FieHxJZzua5cjF7cudYW2dS6nmS2tQn2MHDzdvvrF67dm302uDlwIHVB04rCv6yoQ83TBGY5E9cGxB5QUiDexJ3iw8JCNDK+yaIGmSPVyPgZocZ8wVG7RS3CyckaDTDPZaSKwUAvShwdCW3xNHR4Yo0SdjYAe8qibr5qDlavhoBr3N6w6rDq0A2TE0OJwwmeUyD0d2bDXUqmaXm6EH2UEzzaVcKineDkmfIey/Kms/ns4tSayV/o6YyI10TgnxBKAgdCDMeBULxbq9pkOU0n/eAUPkYQAASbtISmy25wyD2LZHtGKQdw1IAoMANgkxzYrZoE0h/k9TQcanfxu9acP2REzIOmgo513T2bLzGt83NimbFDwqX4G/4h0DliZ+4N+7I2nrBXZZ5ayauwK+V0HkNMV83V/nJhJf0nuk6vapKpmg+P8h2z6K4GglOVnelLNUWve3dJLwAw0cXCFtanwwahG72w4uyHNk+3PeRgODd06n4/WQ3CHCKwgPCyccCAvYnRM3kmX4IBgzY1hrxoUc9IJKArwUnCCHidp+5mnvJNptAZww8en7o8aJC0o9AQMgJmZC9ocVczF4QdKYeHP/ka1NfaGh4YQNYsymVAVq4dFUf250gpEjXgEJY7+4u8+lZhHuSXfzQM0MpJCB8+QgQGnFdww8/PPGTfLj1xwhCgm5Jxvr5gs3GXxo2GFz9SQUIQYFLCAsFGpcyMDR16NUM30jfjBtnFB5A4FwgxNxBTYBfouCB6y9T0Ai+IOBkQ6pptpoK+2Uem7jhcKliKlLw9aoXkpCDWgnuCLQ+wz1L3zv6mPf9nR9+8M5ingoI4CMU3FHciclLfD3lERrhQEPY+VWrDtPirT8+EIijQB/jGRvv6JASFppOFNwX9YEXCDI6BUbjXnI/0y+ht1w/Nd5aA69GSKrZsCpkQnwEEQRvosWE/a1H9Aw/z0BRuXQfmxb9QtDXx4/65o7lbFobboF5TsKosna60yziqlEVNUxAoDccXnV+6dRBwDmLMeg50QiCZA2CsHcUCOzyvuXL+wbZJNq1N/TjAiFBpy2OpyU8aAULeAeiXvBqBKSA6AJD03C1oGZswv9J3ywef0IggkDhMHQiuzyUMpg2KmoA6xZT36tiuI+GKEpCr05i2bz8KSQ1SmPTBunX+FpJjYWhMls9iVfRRyBL3sISxZbJvxoKjXANPitcjU3MpraNAGGLCELbXFfwnPjSY9YIqBSs1+fTjbyNUfPOjuEOaa64xZvGtbeXwW7QDE8LT8YThLfBO5hoOiDRCADCzO6kEMvcl7iRICTo9mIyLf7jDq4WbNZfbeybwvWXbzxA0xJACjlwVrZ6t30mGgFACPfc045GaoogNO5wX6s7kgKNwPmA0BmpZyxZJBWHW3juOYga4v6Y8PjEeNB88yV6pqC22dR88uWO9xYO94gUaJo6hoen3bMInA2sh2Q+nVE88Q64x4sgfIRKW0CHXkaDkJAeT0h4r0aCaeCnT+ny5xoFqlYYvisgB3U+pewFvwdB+Jn33Fxxk/DAQdhf1oUZZcCWectFEFQ99ac8IGxBEGp9Z2gzCMLJxwoC2Xzp+iI6qlHohwZXc5yQbHE6LjkclpJkgVfj33jJMbrGNKCdxFRNAkKTpJbjQy8U/xxHzayM8/VR9msrMa1ayd2fSbjaFIoLulyOo2opIZfO4pCD+gc+92o2VXBUod89cQyC0FIWBAhk8irje61ayXt+IBTjJKYs30m5PCeZByB0PV4QQAasxaAWovZIhH5oeRBMqkZ+9PNCagRNxxcXF0/KPhEQsuaQD89zIROeXE3AYej1fiAknNXW494QXMld2iARSIbxYCiAtwmShXQTuELc5UqTX2BkLgMQhiS855PAEZ9rYbiWIKaqYUp5i4HnPAnR4adkiFL11rlB0GkjQWnMu+unrsgI/Fbr4wYhwZiwcmDg+vtQ4rSZEgkZNRaEbZLGY7Noer4pw2ye7FT09J0VKir8xqf045B5BIQL/p98v7m1K5PDzaMsa56bytWfhbbG0bXe1lZ/3Zduwnua53dPd+ddRh8hYBBWtgIIl0e08rxwSlVR5/YRdLfAeoxUbRyn9m5w97hh0JmLBzJMi2Z5P2FEa8bAgPZgALPQ0+MqOMalztzJ3/lQaAR3bcystI782H80HanIxFxLlFosNgiVwHNqNS6Y0x/rqosfMc9iZWsvx4xqGA41QnrAGgE3IOK8zUyO8FoVrSvdIAx8oh9zHH5mxN6Efy/R6Yq1A8XFA0SKB7QBZ2bQ3apQUY9TPHMWfco8FV/XtSsrmZtiyVzyzIqtrWUPRgbIA+beMa+cvMQccDinM4/dyqqhSJ0LhIT09XssmaNlZt0DXcK/txiDXolyyjTmXYRK9nhmMfv3h5hNXbt3V/RmXQ72wllZFbsiWnZ2XhhD25+qb3SO8ZbGxacCr6BTi/fMHOtaRSS7MAEhYdGSiMr1O/2lsvJ+RHrC/0ZifLB0fdf9+11Hjhzp6upaj3KEyDiH6yc8dEtlRMzYtaE7br2VUVRXub5yfVBSub4rvi7DPHYuR2NMxKL1O7tEWU9edu6Mj4w4FcQTqrNGbK3fuXO963pHduLP9XGR4tMe5jYg1uJis7nYJa6cT7qE/63EuNL6xNliz02EUqwXrOMseTemYzarJ4K79AWo6CfTx7m01eptEpQnrNqVwVXQWS2m1Sp2rfgiF73g3nA0zKuS/VNjGY0JP8q/C74BnjHZDFoBlhb2Y0v8KD+C8KP8CMKP4i//P27+DInMWqXzAAAAAElFTkSuQmCC";
+
+function brandHeader(){
+  var h = el("header","brand");
+  var inner = el("div","brand-in");
+  var mark = el("img","brand-mark");
+  mark.src = MARK_SRC;
+  mark.alt = "";
+  mark.width = 40;
+  mark.height = 51;
+  inner.appendChild(mark);
+  var txt = el("div","brand-txt");
+  var word = el("img","brand-word");
+  word.src = WORD_SRC;
+  word.alt = "FO2SH";
+  word.width = 172;
+  word.height = 36;
+  txt.appendChild(word);
+  inner.appendChild(txt);
+  var util = el("div","brand-util");
+  var bExp = el("button","brand-link","تصدير");
+  bExp.setAttribute("aria-label","تصدير البيانات");
+  bExp.onclick = exportData;
+  var bImp = el("button","brand-link","استيراد");
+  bImp.setAttribute("aria-label","استيراد البيانات");
+  bImp.onclick = importData;
+  util.appendChild(bExp);
+  util.appendChild(bImp);
+  if(window.CloudSync && CloudSync.signedIn()){
+    var bOut = el("button","brand-link","خروج");
+    bOut.setAttribute("aria-label","خروج من الحساب");
+    bOut.onclick = function(){ CloudSync.signOut(); };
+    util.appendChild(bOut);
+  }
+  inner.appendChild(util);
+  h.appendChild(inner);
+  return h;
+}
+
+var SEED = {
+ "v": 1,
+ "title": "تكاية فؤش",
+ "children": [
+  {
+   "id": "bs1",
+   "n": 1,
+   "t": "b",
+   "title": "الكمبيوتر",
+   "note": "أول فرع لأنه أساس كل فرع تاني. البرنتر والشبكة والبروجيكتور كلهم بيتوصلوا بجهاز، واللي مش فاهم الجهاز مش هيفهم اللي حواليه.",
+   "status": "فكرة",
+   "link": "",
+   "script": "",
+   "children": [
+    {
+     "id": "bs1-s1",
+     "n": 1,
+     "t": "b",
+     "title": "الجهاز المكتبي (التجميعة)",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs1-s1-s1",
+       "n": 1,
+       "t": "b",
+       "title": "المعالج واللوحة",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": [
+        {
+         "id": "bs1-s1-s1-e1",
+         "n": 1,
+         "t": "e",
+         "title": "i3 وi5 وi7: الفرق اللي مش مكتوب على العلبة",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        },
+        {
+         "id": "bs1-s1-s1-e2",
+         "n": 2,
+         "t": "e",
+         "title": "سرعة المعالج مش كل حاجة: الأنوية",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        },
+        {
+         "id": "bs1-s1-s1-e3",
+         "n": 3,
+         "t": "e",
+         "title": "اللوحة الأم: هي اللي بتحدد تقدر تطور ولا لأ",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        },
+        {
+         "id": "bs1-s1-s1-e4",
+         "n": 4,
+         "t": "e",
+         "title": "أنا محتاج معالج بكام؟ حسب شغلك إنت",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "bs1-s1-s2",
+       "n": 2,
+       "t": "b",
+       "title": "الرام والتخزين",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": [
+        {
+         "id": "bs1-s1-s2-e1",
+         "n": 1,
+         "t": "e",
+         "title": "كام رام محتاج فعلاً؟ الجهاز بيقف ليه",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        },
+        {
+         "id": "bs1-s1-s2-e2",
+         "n": 2,
+         "t": "e",
+         "title": "الهارد العادي والـSSD: نفس الجهاز في دقيقة وفي 10 ثواني (من الـ18)",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        },
+        {
+         "id": "bs1-s1-s2-e3",
+         "n": 3,
+         "t": "e",
+         "title": "NVMe ولا SATA: الفرق اللي بتحسّه ومش بتحسّه",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        },
+        {
+         "id": "bs1-s1-s2-e4",
+         "n": 4,
+         "t": "e",
+         "title": "رام واحدة ولا اتنين: القطعة اللي بتفرق 20%",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "bs1-s1-s3",
+       "n": 3,
+       "t": "b",
+       "title": "كارت الشاشة والباور",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": [
+        {
+         "id": "bs1-s1-s3-e1",
+         "n": 1,
+         "t": "e",
+         "title": "كارت الشاشة بيعمل إيه أصلاً",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        },
+        {
+         "id": "bs1-s1-s3-e2",
+         "n": 2,
+         "t": "e",
+         "title": "كام جيجا كارت شاشة تكفي للألعاب",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        },
+        {
+         "id": "bs1-s1-s3-e3",
+         "n": 3,
+         "t": "e",
+         "title": "الباور سبلاي: أرخص قطعة هي اللي بتحرق أغلى قطعة (من الـ18)",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        },
+        {
+         "id": "bs1-s1-s3-e4",
+         "n": 4,
+         "t": "e",
+         "title": "التبريد والكيسة: صوت المروحة العالي",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "bs1-s1-s4",
+       "n": 4,
+       "t": "b",
+       "title": "الجهاز بيعمل إيه",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": [
+        {
+         "id": "bs1-s1-s4-e1",
+         "n": 1,
+         "t": "e",
+         "title": "إيه اللي بيحصل جوه الجهاز لما تدوس تشغيل",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        },
+        {
+         "id": "bs1-s1-s4-e2",
+         "n": 2,
+         "t": "e",
+         "title": "الجهاز بيسخن وبيهنج: مين المسؤول",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bs1-s2",
+     "n": 2,
+     "t": "b",
+     "title": "اللابتوب",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs1-s2-e1",
+       "n": 1,
+       "t": "e",
+       "title": "اللابتوب بيسخن وصوته بيعلى: التراب مش الجو",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs1-s2-e2",
+       "n": 2,
+       "t": "e",
+       "title": "البطارية: أسيب الشاحن فيه ولا أفصله (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs1-s2-e3",
+       "n": 3,
+       "t": "e",
+       "title": "اللابتوب بقى بطيء بعد سنتين: ترقية ولا استبدال",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs1-s2-e4",
+       "n": 4,
+       "t": "e",
+       "title": "شاشة اللابتوب مكسورة: تتصلح ولا الجهاز كله يروح",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs1-s3",
+     "n": 3,
+     "t": "b",
+     "title": "الشاشة (المونيتور)",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs1-s3-e1",
+       "n": 1,
+       "t": "e",
+       "title": "المقاس والدقة: 24 بوصة Full HD ولا 27 بوصة",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs1-s3-e2",
+       "n": 2,
+       "t": "e",
+       "title": "الشاشة بتقفل لوحدها: المشكلة في الشاشة ولا الجهاز",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bs2",
+   "n": 2,
+   "t": "b",
+   "title": "البرنتر",
+   "note": "أكتر حاجة الناس بتسأل عليها في المحل، وأسهل حاجة تتشرح قدام الكاميرا.",
+   "status": "فكرة",
+   "link": "",
+   "script": "",
+   "children": [
+    {
+     "id": "bs2-s1",
+     "n": 1,
+     "t": "b",
+     "title": "أعطال الطباعة",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs2-s1-e1",
+       "n": 1,
+       "t": "e",
+       "title": "الحبر بيخلص والورق بيطلع فاضي (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs2-s1-e2",
+       "n": 2,
+       "t": "e",
+       "title": "خطوط في الطباعة: نضافة الرأس ولا الحبر",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs2-s1-e3",
+       "n": 3,
+       "t": "e",
+       "title": "الورق بيعلق جوه البرنتر: أشهر 3 أسباب",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs2-s1-e4",
+       "n": 4,
+       "t": "e",
+       "title": "البرنتر مش بتطبع والكمبيوتر شايفها",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs2-s2",
+     "n": 2,
+     "t": "b",
+     "title": "الحبر والتكلفة",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs2-s2-e1",
+       "n": 1,
+       "t": "e",
+       "title": "تكلفة الصفحة: البرنتر الغالية بتطلع أرخص (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs2-s2-e2",
+       "n": 2,
+       "t": "e",
+       "title": "أصلي ولا متوافق: اللي بيخسر أكتر",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs2-s2-e3",
+       "n": 3,
+       "t": "e",
+       "title": "تانك ولا كارتريدج: الحساب على سنة",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs2-s3",
+     "n": 3,
+     "t": "b",
+     "title": "السكانر",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs2-s3-e1",
+       "n": 1,
+       "t": "e",
+       "title": "السكانر بيطلع صورة سودة أو فيها خطوط (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs2-s3-e2",
+       "n": 2,
+       "t": "e",
+       "title": "السكانر مش لاقي البرنتر على الجهاز",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs2-s4",
+     "n": 4,
+     "t": "b",
+     "title": "البرنتر اللاسلكية",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs2-s4-e1",
+       "n": 1,
+       "t": "e",
+       "title": "البرنتر على الواي فاي: مش بتظهر في الموبايل",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs2-s4-e2",
+       "n": 2,
+       "t": "e",
+       "title": "طباعة من الموبايل من غير كابل",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bs3",
+   "n": 3,
+   "t": "b",
+   "title": "الشبكات",
+   "note": "بعد ما فهم الجهاز لوحده، الخطوة الطبيعية: بيتوصل بإيه، وليه ساعات بيوصل وحش.",
+   "status": "فكرة",
+   "link": "",
+   "script": "",
+   "children": [
+    {
+     "id": "bs3-s1",
+     "n": 1,
+     "t": "b",
+     "title": "الراوتر والواي فاي",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs3-s1-e1",
+       "n": 1,
+       "t": "e",
+       "title": "مكان الراوتر: النت بيقطع في أوضة والتانية تمام (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs3-s1-e2",
+       "n": 2,
+       "t": "e",
+       "title": "2.4 و5 جيجا: نفس الشبكة سرعتين (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs3-s1-e3",
+       "n": 3,
+       "t": "e",
+       "title": "مين واخد منك الواي فاي (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs3-s1-e4",
+       "n": 4,
+       "t": "e",
+       "title": "النت بيقطع كل يوم نفس الوقت",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs3-s1-e5",
+       "n": 5,
+       "t": "e",
+       "title": "الراوتر بيفصل لما الأجهزة تكتر",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs3-s2",
+     "n": 2,
+     "t": "b",
+     "title": "الكابلات والتوصيل",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs3-s2-e1",
+       "n": 1,
+       "t": "e",
+       "title": "كابل الشبكة: النوع اللي بيفرق في السرعة",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs3-s2-e2",
+       "n": 2,
+       "t": "e",
+       "title": "السرعة واصلة 100 مش 200: فين الخنقة",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs3-s3",
+     "n": 3,
+     "t": "b",
+     "title": "شبكة البيت",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs3-s3-s1",
+       "n": 1,
+       "t": "b",
+       "title": "توزيع الشبكة",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": [
+        {
+         "id": "bs3-s3-s1-e1",
+         "n": 1,
+         "t": "e",
+         "title": "راوتر واحد ولا مقوي إشارة ولا Mesh",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        },
+        {
+         "id": "bs3-s3-s1-e2",
+         "n": 2,
+         "t": "e",
+         "title": "شبكة للبيت وشبكة للضيوف",
+         "note": "",
+         "status": "فكرة",
+         "link": "",
+         "script": "",
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bs3-s4",
+     "n": 4,
+     "t": "b",
+     "title": "الأمان",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs3-s4-e1",
+       "n": 1,
+       "t": "e",
+       "title": "باسورد الراوتر اللي كل الناس عارفاه",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bs4",
+   "n": 4,
+   "t": "b",
+   "title": "السوفت ويير",
+   "note": "هنا بتفصل المشكلة اللي من البرنامج عن اللي من القطعة، وده اللي بيخلي اللي فات يفيد.",
+   "status": "فكرة",
+   "link": "",
+   "script": "",
+   "children": [
+    {
+     "id": "bs4-s1",
+     "n": 1,
+     "t": "b",
+     "title": "الويندوز",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs4-s1-e1",
+       "n": 1,
+       "t": "e",
+       "title": "برامج بتقوم مع الويندوز من غير ما تطلبها (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs4-s1-e2",
+       "n": 2,
+       "t": "e",
+       "title": "الويندوز بقى بطيء: الفورمات مش أول حل",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs4-s1-e3",
+       "n": 3,
+       "t": "e",
+       "title": "تحديث الويندوز: يسطّب ولا يتقفل",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs4-s2",
+     "n": 2,
+     "t": "b",
+     "title": "البرامج والتعريفات",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs4-s2-e1",
+       "n": 1,
+       "t": "e",
+       "title": "التعريفات: الصوت مش شغال والبرنتر مش متعرّفة (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs4-s2-e2",
+       "n": 2,
+       "t": "e",
+       "title": "برنامج مش بيفتح: ناقصه إيه",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs4-s2-e3",
+       "n": 3,
+       "t": "e",
+       "title": "أوفيس أصلي ولا مجاني: اللي بيفرق فعلاً",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs4-s3",
+     "n": 3,
+     "t": "b",
+     "title": "الفيروسات",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs4-s3-e1",
+       "n": 1,
+       "t": "e",
+       "title": "شاشة «جهازك فيه فيروس» اللي بتطلع في المتصفح (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs4-s3-e2",
+       "n": 2,
+       "t": "e",
+       "title": "أنتي فيرس ولا ويندوز لوحده",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bs5",
+   "n": 5,
+   "t": "b",
+   "title": "الصيانة والأعطال",
+   "note": "بقى عند المتفرج لغة يشخّص بيها، فالفيديو هنا بيوريه بيستعملها مش بيشرح من الأول.",
+   "status": "فكرة",
+   "link": "",
+   "script": "",
+   "children": [
+    {
+     "id": "bs5-s1",
+     "n": 1,
+     "t": "b",
+     "title": "صيانة وقائية",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs5-s1-e1",
+       "n": 1,
+       "t": "e",
+       "title": "التراب والمراوح: الجهاز بيسخن وصوته بيعلى (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs5-s1-e2",
+       "n": 2,
+       "t": "e",
+       "title": "تنضيف الجهاز من غير ما تخربه",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs5-s2",
+     "n": 2,
+     "t": "b",
+     "title": "أعطال متكررة",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs5-s2-e1",
+       "n": 1,
+       "t": "e",
+       "title": "الجهاز بيقوم ويطفي لوحده",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs5-s2-e2",
+       "n": 2,
+       "t": "e",
+       "title": "شاشة زرقاء: الرسالة دي معناها إيه",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs5-s2-e3",
+       "n": 3,
+       "t": "e",
+       "title": "الجهاز بيقوم بس الشاشة سودة",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs5-s3",
+     "n": 3,
+     "t": "b",
+     "title": "البيانات والباك أب",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs5-s3-e1",
+       "n": 1,
+       "t": "e",
+       "title": "الباك أب قبل ما الهارد يموت (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs5-s3-e2",
+       "n": 2,
+       "t": "e",
+       "title": "الهارد مات: الملفات بتترجع إزاي",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bs6",
+   "n": 6,
+   "t": "b",
+   "title": "المشتريات",
+   "note": "مش هيفهم قيمة الفرق بين جهازين غير لما يكون فاهم اللي جواهم، عشان كده متأخر.",
+   "status": "فكرة",
+   "link": "",
+   "script": "",
+   "children": [
+    {
+     "id": "bs6-s1",
+     "n": 1,
+     "t": "b",
+     "title": "قبل ما تدفع",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs6-s1-e1",
+       "n": 1,
+       "t": "e",
+       "title": "نفس اللابتوب بفرق ألفين جنيه (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs6-s1-e2",
+       "n": 2,
+       "t": "e",
+       "title": "المستعمل: 5 حاجات تتأكد منها قبل ما تدفع (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs6-s1-e3",
+       "n": 3,
+       "t": "e",
+       "title": "الضمان: اللي بيديك سنة زيادة واللي مكتوب على الورق",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs6-s2",
+     "n": 2,
+     "t": "b",
+     "title": "تجميعة على قد الإيد",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs6-s2-e1",
+       "n": 1,
+       "t": "e",
+       "title": "أرخص تجميعة جيمنج (من الـ18)",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs6-s2-e2",
+       "n": 2,
+       "t": "e",
+       "title": "تجميعة شغل مكتبي مش جيمنج",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bs7",
+   "n": 7,
+   "t": "b",
+   "title": "البروجيكتور",
+   "note": "فرع كامل لوحده: اللي بيسأل عليه بيسأل عن الصورة والمسافة، مش عن الجهاز.",
+   "status": "فكرة",
+   "link": "",
+   "script": "",
+   "children": [
+    {
+     "id": "bs7-s1",
+     "n": 1,
+     "t": "b",
+     "title": "الصورة والإضاءة",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs7-s1-e1",
+       "n": 1,
+       "t": "e",
+       "title": "البروجيكتور في النور: بيبان ولا لأ",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs7-s1-e2",
+       "n": 2,
+       "t": "e",
+       "title": "المسافة والمقاس: الشاشة بتطلع كام بوصة",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs7-s2",
+     "n": 2,
+     "t": "b",
+     "title": "التوصيل",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs7-s2-e1",
+       "n": 1,
+       "t": "e",
+       "title": "لابتوب على البروجيكتور: سلك ولا HDMI ولا كاست",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs7-s2-e2",
+       "n": 2,
+       "t": "e",
+       "title": "الصوت مش طالع من البروجيكتور",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bs8",
+   "n": 8,
+   "t": "b",
+   "title": "الاكسسوارات",
+   "note": "أوسع فرع في المحل وأكتره أسئلة، ومستويين بس بيفصلوه: الفلوس والاستعمال.",
+   "status": "فكرة",
+   "link": "",
+   "script": "",
+   "children": [
+    {
+     "id": "bs8-s1",
+     "n": 1,
+     "t": "b",
+     "title": "إكسسوارات كمبيوتر اقتصادية",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs8-s1-e1",
+       "n": 1,
+       "t": "e",
+       "title": "الماوس الرخيص: اللي بيقعد شهر واللي بيقعد سنة",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs8-s1-e2",
+       "n": 2,
+       "t": "e",
+       "title": "الكيبورد الغش: إزاي تعرفها قبل ما تدفع",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs8-s1-e3",
+       "n": 3,
+       "t": "e",
+       "title": "الوصلة اللي بتحرق الموبايل",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs8-s2",
+     "n": 2,
+     "t": "b",
+     "title": "إكسسوارات كمبيوتر جيمنج",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs8-s2-e1",
+       "n": 1,
+       "t": "e",
+       "title": "ماوس جيمنج: الـDPI مش اللي بيفرق",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs8-s2-e2",
+       "n": 2,
+       "t": "e",
+       "title": "هيدست جيمنج: الصوت اللي بيخليك تسمع الخطوة",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs8-s2-e3",
+       "n": 3,
+       "t": "e",
+       "title": "كيبورد ميكانيكال: تستاهل الفرق؟",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs8-s3",
+     "n": 3,
+     "t": "b",
+     "title": "الفلاشات والهاردات الخارجية",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs8-s3-e1",
+       "n": 1,
+       "t": "e",
+       "title": "فلاشة 64 جيجا بـ100 وفلاشة بـ400",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs8-s3-e2",
+       "n": 2,
+       "t": "e",
+       "title": "الهارد الخارجي بيسقط والبيانات بتروح",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs8-s4",
+     "n": 4,
+     "t": "b",
+     "title": "الوصلات والشواحن",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs8-s4-e1",
+       "n": 1,
+       "t": "e",
+       "title": "الشاحن الأصلي والتقليد: الفرق في إيه",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs8-s4-e2",
+       "n": 2,
+       "t": "e",
+       "title": "وصلة HDMI ولا USB-C: توصّل إيه بمين",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bs9",
+   "n": 9,
+   "t": "b",
+   "title": "الأجهزة اللوحية والموبايل",
+   "note": "نفس منطق الكمبيوتر بحجم أصغر، وسؤال الناس فيه أبسط: أصلح ولا أشتري.",
+   "status": "فكرة",
+   "link": "",
+   "script": "",
+   "children": [
+    {
+     "id": "bs9-s1",
+     "n": 1,
+     "t": "b",
+     "title": "التابلت",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs9-s1-e1",
+       "n": 1,
+       "t": "e",
+       "title": "تابلت للدراسة ولا لابتوب",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs9-s1-e2",
+       "n": 2,
+       "t": "e",
+       "title": "التابلت بقى بطيء: فيه حل ولا خلاص",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs9-s2",
+     "n": 2,
+     "t": "b",
+     "title": "الموبايل",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs9-s2-e1",
+       "n": 1,
+       "t": "e",
+       "title": "البطارية بتنزل بسرعة: التطبيقات ولا البطارية",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs9-s2-e2",
+       "n": 2,
+       "t": "e",
+       "title": "الشاحن بيسخن: طبيعي ولا خطر",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bs10",
+   "n": 10,
+   "t": "b",
+   "title": "السيرفرات والتخزين",
+   "note": "مش للمبتدئ، بس هو اللي بيخلي المحل يسألك في الشغل الكبير. بيتفتح بعد ما الأساسيات تخلص.\n(مقفول دلوقتي) الفرع ده لسه فاضي عن قصد. مكانه محفوظ، وبيتفتح لما نوصل له في الترتيب. تقسيماته الأولى: سيرفر الشركة الصغير، الـNAS، والنسخ الاحتياطي للشركات.",
+   "status": "فكرة",
+   "link": "",
+   "script": "",
+   "children": []
+  },
+  {
+   "id": "bs11",
+   "n": 11,
+   "t": "b",
+   "title": "الطاقة والكهربا",
+   "note": "فرع بيتكرر في مصر أكتر من أي حاجة تانية، وسببه مش من الجهاز.",
+   "status": "فكرة",
+   "link": "",
+   "script": "",
+   "children": [
+    {
+     "id": "bs11-s1",
+     "n": 1,
+     "t": "b",
+     "title": "الـUPS والمثبت",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs11-s1-e1",
+       "n": 1,
+       "t": "e",
+       "title": "الجهاز بيفصل مع قطع الكهربا: إيه اللي بيحصل جواه",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs11-s1-e2",
+       "n": 2,
+       "t": "e",
+       "title": "مثبت الجهد ولا UPS: الفرق ومين محتاج إيه",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bs12",
+   "n": 12,
+   "t": "b",
+   "title": "الكاميرات والمراقبة",
+   "note": "الفرع اللي كل واحد بيسأل عليه بعد ما يبني بيت. مستويين وبيوصل للحلقات.",
+   "status": "فكرة",
+   "link": "",
+   "script": "",
+   "children": [
+    {
+     "id": "bs12-s1",
+     "n": 1,
+     "t": "b",
+     "title": "كاميرات المراقبة",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs12-s1-e1",
+       "n": 1,
+       "t": "e",
+       "title": "كاميرا بتراقب من الموبايل: إيه اللي محتاجه",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs12-s1-e2",
+       "n": 2,
+       "t": "e",
+       "title": "الكاميرا بتشوف في النور ومش بتشوف في الضلمة",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "bs12-s2",
+     "n": 2,
+     "t": "b",
+     "title": "كاميرات المحتوى",
+     "note": "",
+     "status": "فكرة",
+     "link": "",
+     "script": "",
+     "children": [
+      {
+       "id": "bs12-s2-e1",
+       "n": 1,
+       "t": "e",
+       "title": "أصوّر بكاميرا الموبايل ولا كاميرا؟",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      },
+      {
+       "id": "bs12-s2-e2",
+       "n": 2,
+       "t": "e",
+       "title": "الإضاءة أهم من الكاميرا",
+       "note": "",
+       "status": "فكرة",
+       "link": "",
+       "script": "",
+       "children": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+var EA_SEED = {
+ "v": 1,
+ "title": "شرق آسيا",
+ "months": []
+};
+var KEY = "takkaya.tree.v1";
+var KEY_EA = "eastasia.shoot.v1";
+var STATUS_EA = ["جديد","مكتوب","متصوّر","مرفوع"];
+var MONTHS_AR = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var STATUS = ["فكرة","مكتوب","متصوّر","منشور"];
+var ORD = ["أول","ثاني","ثالث","رابع","خامس","سادس"];
+
+var app = document.getElementById("app");
+var S = null, E = null, path = [], eaPath = [], q = "", storageOK = true;
+var WS = "takkaya";
+
+function el(tag, cls, txt){
+  var e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(txt != null) e.textContent = txt;
+  return e;
+}
+function uid(){ return "n" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function cnt(n, one, two, few, many){
+  if(n === 1) return one;
+  if(n === 2) return two;
+  if(n >= 3 && n <= 10) return n + " " + few;
+  return n + " " + many;
+}
+
+/* ---------- data ---------- */
+
+function norm(n){
+  if(!n.id) n.id = uid();
+  if(typeof n.n !== "number") n.n = 0;
+  if(n.t !== "e") n.t = "b";
+  if(typeof n.title !== "string") n.title = "";
+  if(typeof n.note !== "string") n.note = "";
+  if(typeof n.script !== "string") n.script = "";
+  if(typeof n.link !== "string") n.link = "";
+  if(STATUS.indexOf(n.status) < 0) n.status = "فكرة";
+  if(!Array.isArray(n.children)) n.children = [];
+  for(var i=0;i<n.children.length;i++) norm(n.children[i]);
+  return n;
+}
+
+function load(){
+  var raw = null;
+  try{ raw = localStorage.getItem(KEY); }catch(e){ storageOK = false; }
+  if(raw){
+    try{
+      var d = JSON.parse(raw);
+      if(d && Array.isArray(d.children)) return norm(d);
+    }catch(e){}
+  }
+  return norm(clone(SEED));
+}
+
+/* ---------- East Asia workspace: data ---------- */
+
+function normTopic(t){
+  if(!t.id) t.id = uid();
+  if(typeof t.n !== "number") t.n = 0;
+  if(typeof t.title !== "string") t.title = "";
+  if(typeof t.note !== "string") t.note = "";
+  if(typeof t.script !== "string") t.script = "";
+  if(typeof t.link !== "string") t.link = "";
+  if(STATUS_EA.indexOf(t.status) < 0) t.status = "جديد";
+  return t;
+}
+
+function normEA(d){
+  if(!d || typeof d !== "object") d = clone(EA_SEED);
+  if(typeof d.title !== "string" || !d.title) d.title = "شرق آسيا";
+  if(!Array.isArray(d.months)) d.months = [];
+  for(var i=0;i<d.months.length;i++){
+    var m = d.months[i];
+    if(!m || typeof m !== "object"){ d.months.splice(i,1); i--; continue; }
+    if(!m.id) m.id = uid();
+    if(typeof m.n !== "number") m.n = 0;
+    if(typeof m.title !== "string") m.title = "";
+    m.delivered = !!m.delivered;
+    m.paid = !!m.paid;
+    if(!Array.isArray(m.topics)) m.topics = [];
+    for(var j=0;j<m.topics.length;j++){
+      if(!m.topics[j] || typeof m.topics[j] !== "object"){ m.topics.splice(j,1); j--; continue; }
+      normTopic(m.topics[j]);
+    }
+  }
+  return d;
+}
+
+function loadEA(){
+  var raw = null;
+  try{ raw = localStorage.getItem(KEY_EA); }catch(e){ storageOK = false; }
+  if(raw){
+    try{
+      var d = JSON.parse(raw);
+      if(d && Array.isArray(d.months)) return normEA(d);
+    }catch(e){}
+  }
+  return normEA(clone(EA_SEED));
+}
+
+function eaMonth(){
+  if(!eaPath.length || !E) return null;
+  for(var i=0;i<E.months.length;i++){ if(E.months[i].id === eaPath[0]) return E.months[i]; }
+  return null;
+}
+function eaTopic(){
+  var m = eaMonth();
+  if(!m || eaPath.length < 2) return null;
+  for(var i=0;i<m.topics.length;i++){ if(m.topics[i].id === eaPath[1]) return m.topics[i]; }
+  return null;
+}
+function eaGo(p){ eaPath = p; q = ""; render(); }
+
+function eaUploaded(m){
+  var c = 0;
+  for(var i=0;i<m.topics.length;i++){ if(m.topics[i].status === "مرفوع") c++; }
+  return c;
+}
+function eaTopicCount(d){
+  var c = 0;
+  for(var i=0;i<d.months.length;i++) c += d.months[i].topics.length;
+  return c;
+}
+function monthMeta(m){
+  var n = m.topics.length;
+  var s = cnt(n,"موضوع واحد","موضوعين","مواضيع","موضوع");
+  if(n) s += " · " + eaUploaded(m) + " مرفوع من " + n;
+  return s;
+}
+
+function parseMonthName(s){
+  var parts = String(s || "").trim().split(/\s+/);
+  if(parts.length !== 2) return null;
+  var idx = MONTHS_AR.indexOf(parts[0]);
+  var y = parseInt(parts[1], 10);
+  if(idx < 0 || !(y > 1900 && y < 2200)) return null;
+  return {m: idx, y: y};
+}
+function suggestMonthName(){
+  for(var i=E.months.length-1;i>=0;i--){
+    var p = parseMonthName(E.months[i].title);
+    if(p){
+      var mi = p.m + 1, y = p.y;
+      if(mi > 11){ mi = 0; y++; }
+      return MONTHS_AR[mi] + " " + y;
+    }
+  }
+  var d = new Date();
+  return MONTHS_AR[d.getMonth()] + " " + d.getFullYear();
+}
+
+function save(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify(S));
+    localStorage.setItem(KEY_EA, JSON.stringify(E));
+    storageOK = true;
+  }
+  catch(e){ storageOK = false; }
+  if(window.CloudSync) CloudSync.queue();
+}
+
+function locate(id){
+  var res = null;
+  function walk(list, chain, parent){
+    for(var i=0;i<list.length;i++){
+      var n = list[i];
+      if(n.id === id){ res = {node:n, list:list, parent:parent, chain:chain.concat([n.id])}; return true; }
+      if(walk(n.children, chain.concat([n.id]), n)) return true;
+    }
+    return false;
+  }
+  walk(S.children, [], S);
+  return res;
+}
+
+function current(){
+  var list = S.children, node = null;
+  for(var i=0;i<path.length;i++){
+    var found = null;
+    for(var j=0;j<list.length;j++){ if(list[j].id === path[i]){ found = list[j]; break; } }
+    if(!found) return null;
+    node = found; list = node.children;
+  }
+  return node;
+}
+
+function totalEps(list){
+  var c = 0;
+  for(var i=0;i<list.length;i++){
+    if(list[i].t === "e") c++;
+    c += totalEps(list[i].children || []);
+  }
+  return c;
+}
+function directSubs(n){
+  var c = 0;
+  for(var i=0;i<n.children.length;i++){ if(n.children[i].t === "b") c++; }
+  return c;
+}
+function nextN(list){
+  var m = 0;
+  for(var i=0;i<list.length;i++){ if(list[i].n > m) m = list[i].n; }
+  return m + 1;
+}
+
+/* ---------- navigation ---------- */
+
+function go(p){
+  path = p;
+  q = "";
+  var h = "#/" + path.join("/");
+  if(location.hash !== h){
+    try{ location.hash = h; }catch(e){ render(); return; }
+  } else {
+    render();
+  }
+}
+function up(){ go(path.slice(0,-1)); }
+window.addEventListener("hashchange", function(){
+  var h = location.hash || "";
+  var p = h.replace(/^#\/?/, "").split("/").filter(function(x){ return x.length > 0; });
+  path = p; q = "";
+  render();
+});
+
+/* ---------- small bits ---------- */
+
+var toastTimer = null;
+function toast(msg){
+  var old = document.querySelector(".toast");
+  if(old) old.remove();
+  var t = el("div","toast",msg);
+  document.body.appendChild(t);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ if(t.parentNode) t.remove(); }, 2600);
+}
+
+function cleanUrl(u){
+  u = String(u || "").trim();
+  if(!u) return "";
+  if(/^[a-z][a-z0-9+.-]*:/i.test(u)) return u;
+  if(/^[\w.-]+\.[a-z]{2,}(\/|$|\?)/i.test(u)) return "https://" + u;
+  return u;
+}
+function openLink(u){
+  var url = cleanUrl(u);
+  if(!url){ toast("مفيش لينك"); return; }
+  if(!/^https?:\/\//i.test(url)){ toast("اللينك لازم يبدأ بـ https://"); return; }
+  var a = document.createElement("a");
+  a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function labelled(text, node){
+  var box = el("div","");
+  box.appendChild(el("div","lbl",text));
+  box.appendChild(node);
+  return box;
+}
+
+/* ---------- WhatsApp-style formatting: *bold* _italic_ ~strike~ ```code``` ---------- */
+
+function esc(t){
+  return String(t).replace(/\u0001/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+var BOUND_A = "(^|[\\s(\\[{«\"'،؛:.!?\\-])";
+var BOUND_B = "(?=[\\s)\\]}»\"'،؛:.!?\\-]|$)";
+function formatWA(txt){
+  var out = esc(txt);
+  var codes = [];
+  out = out.replace(/```([\s\S]+?)```/g, function(m, inner){
+    codes.push(inner);
+    return "\u0001" + (codes.length - 1) + "\u0001";
+  });
+  out = out.replace(new RegExp(BOUND_A + "\\*([^\\s*](?:[^*\\n]*[^\\s*])?)\\*" + BOUND_B, "gm"), "$1<strong>$2</strong>");
+  out = out.replace(new RegExp(BOUND_A + "_([^\\s_](?:[^_\\n]*[^\\s_])?)_" + BOUND_B, "gm"), "$1<em>$2</em>");
+  out = out.replace(new RegExp(BOUND_A + "~([^\\s~](?:[^~\\n]*[^\\s~])?)~" + BOUND_B, "gm"), "$1<del>$2</del>");
+  out = out.replace(/\u0001(\d+)\u0001/g, function(m, i){
+    return '<code>' + codes[Number(i)] + '</code>';
+  });
+  return out;
+}
+
+/* a field that shows styled text, and turns into the raw textarea while you edit it */
+function proseField(node, key, label, placeholder, big, viewCls, rawCls){
+  var box = el("div","prosebox");
+  var view = el("div","prose view" + (big ? " big" : "") + (viewCls ? " " + viewCls : ""));
+  var ta = el("textarea","prose raw" + (big ? " big" : "") + (rawCls ? " " + rawCls : ""));
+  ta.rows = 1;
+  ta.value = node[key] || "";
+  ta.placeholder = placeholder;
+  ta.setAttribute("aria-label", label);
+  ta.style.display = "none";
+  view.setAttribute("tabindex", "0");
+  view.setAttribute("role", "textbox");
+  view.setAttribute("aria-label", label);
+
+  function paint(){
+    var v = node[key] || "";
+    if(v.replace(/\s/g,"").length){
+      view.innerHTML = formatWA(v);
+      view.className = "prose view" + (big ? " big" : "") + (viewCls ? " " + viewCls : "");
+    } else {
+      view.textContent = placeholder;
+      view.className = "prose view empty" + (big ? " big" : "") + (viewCls ? " " + viewCls : "");
+    }
+  }
+  function edit(){
+    if(ta.style.display !== "none") return;
+    view.style.display = "none";
+    ta.style.display = "block";
+    autoGrow(ta);
+    ta.focus();
+    var n = ta.value.length;
+    try{ ta.setSelectionRange(n,n); }catch(e){}
+  }
+  function rest(){
+    ta.style.display = "none";
+    view.style.display = "block";
+    paint();
+  }
+  view.onclick = edit;
+  view.onkeydown = function(ev){ if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); edit(); } };
+  ta.oninput = function(){ node[key] = ta.value; save(); autoGrow(ta); };
+  ta.onblur = rest;
+  box.appendChild(view);
+  box.appendChild(ta);
+  paint();
+  return labelled(label, box);
+}
+
+
+function stCls(s){
+  if(s === "مكتوب") return " st-written";
+  if(s === "متصوّر") return " st-shot";
+  if(s === "منشور" || s === "مرفوع") return " st-done";
+  return " st-idea";
+}
+
+function levelLabel(node){
+  var depth = path.length;
+  if(depth <= 1) return "فرع رئيسي " + node.n;
+  if(node.t === "e") return "حلقة " + node.n;
+  var ord = ORD[Math.min(depth - 2, ORD.length - 1)];
+  return "تقسيم فرعي " + ord + " " + node.n;
+}
+
+function metaFor(node){
+  if(node.t === "e" && node.children.length === 0) return "";
+  var subs = directSubs(node), eps = totalEps(node.children);
+  var parts = [];
+  if(subs) parts.push(cnt(subs,"تقسيم واحد","تقسيمين","تقسيمات","تقسيم"));
+  if(eps) parts.push(cnt(eps,"حلقة واحدة","حلقتين","حلقات","حلقة"));
+  if(!parts.length) return "فاضي";
+  return parts.join(" · ");
+}
+
+/* ---------- export / import ---------- */
+
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function exportData(){
+  var payload = { v: 2, app: "takkaya-fo2sh", takkaya: S, eastasia: E };
+  var data = JSON.stringify(payload, null, 2);
+  var d = new Date();
+  var name = "takkaya-fo2sh-" + d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + ".json";
+  var ok = false;
+  try{
+    var blob = new Blob([data], {type:"application/json;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    ok = true;
+  }catch(e){ ok = false; }
+  if(ok) toast("اتصدّر ملف: " + name);
+  else showCopy(data);
+}
+
+function showCopy(data){
+  var wrap = el("div","");
+  wrap.style.cssText = "position:fixed;inset:0;background:#fff;z-index:80;padding:14px;display:flex;flex-direction:column;gap:10px";
+  wrap.appendChild(el("div","lbl","انسخ النص ده واحفظه في ملف .json"));
+  var ta = el("textarea","rawcopy");
+  ta.style.cssText = "flex:1;direction:ltr;text-align:left;font-size:13px;border:1px solid rgba(25,28,48,.16);border-radius:12px;padding:10px;background:rgba(25,28,48,.04)";
+  ta.value = data;
+  wrap.appendChild(ta);
+  var close = el("button","openbtn","قفل");
+  close.onclick = function(){ wrap.remove(); };
+  wrap.appendChild(close);
+  document.body.appendChild(wrap);
+  ta.focus(); ta.select();
+}
+
+function importData(){
+  var fi = document.createElement("input");
+  fi.type = "file";
+  fi.accept = ".json,application/json";
+  fi.style.display = "none";
+  document.body.appendChild(fi);
+  fi.onchange = function(){
+    var f = fi.files && fi.files[0];
+    if(!f){ fi.remove(); return; }
+    var r = new FileReader();
+    r.onload = function(){
+      var d = null;
+      try{ d = JSON.parse(String(r.result)); }catch(e){ d = null; }
+      if(!d || typeof d !== "object"){
+        alert("الملف ده مش نسخة من التطبيق.");
+        fi.remove(); return;
+      }
+      var newT = null, newE = null, legacy = false;
+      if(d.takkaya && Array.isArray(d.takkaya.children)) newT = d.takkaya;
+      if(d.eastasia && Array.isArray(d.eastasia.months)) newE = d.eastasia;
+      if(!newT && !newE && Array.isArray(d.children)){ newT = d; legacy = true; }
+      if(!newT && !newE){
+        alert("الملف ده مش نسخة من التطبيق.");
+        fi.remove(); return;
+      }
+      var lines = [];
+      if(newT) lines.push("تكاية فؤش: " + newT.children.length + " فرع رئيسي · " + totalEps(newT.children) + " حلقة");
+      if(newE) lines.push("شرق آسيا: " + cnt(newE.months.length,"شهر واحد","شهرين","شهور","شهر") + " · " + cnt(eaTopicCount(newE),"موضوع واحد","موضوعين","مواضيع","موضوع"));
+      var msg;
+      if(legacy){
+        msg = "الملف ده نسخة قديمة فيها تكاية فؤش بس.\nهتستبدل الشجرة اللي على الجهاز، وشغل شرق آسيا هيفضل زي ما هو.\n\n" + lines.join("\n") + "\n\nمتأكد؟";
+      } else {
+        msg = "هتستبدل اللي على الجهاز بالملف ده:\n" + lines.join("\n") + "\n\nمتأكد؟";
+      }
+      if(!confirm(msg)){ fi.remove(); return; }
+      if(newT) S = norm(newT);
+      if(newE) E = normEA(newE);
+      path = []; eaPath = []; q = "";
+      save();
+      render();
+      toast("اتستورد");
+      fi.remove();
+    };
+    r.readAsText(f);
+  };
+  fi.click();
+}
+
+/* ---------- add / delete ---------- */
+
+function defaultType(parent, list){
+  if(list.length) return list[0].t;
+  return path.length <= 1 ? "b" : "e";
+}
+
+/* where a new item goes from the screen you are on, and what it is called */
+function addTarget(){
+  var node = current();
+  if(!node) return {list:S.children, parentPath:[], parentNode:null, depth:0};
+  if(node.t === "e"){
+    /* an episode is a leaf: the add button makes the next episode in the same list */
+    var loc = locate(node.id);
+    return {list:loc.list, parentPath:loc.chain.slice(0,-1), parentNode:loc.parent, depth:loc.chain.length - 1};
+  }
+  return {list:node.children, parentPath:path.slice(), parentNode:node, depth:path.length};
+}
+function addKind(){
+  var t = addTarget();
+  if(defaultType(t.parentNode, t.list) === "e") return "حلقة";
+  return t.depth === 0 ? "فرع رئيسي" : "تقسيم فرعي";
+}
+
+function addChild(){
+  var target = addTarget();
+  var list = target.list, parentPath = target.parentPath, parentNode = target.parentNode;
+  var fresh = {id:uid(), n:nextN(list), t:defaultType(parentNode,list), title:"", note:"", script:"", link:"", status:"فكرة", children:[]};
+  list.push(fresh);
+  save();
+  go(parentPath.concat([fresh.id]));
+  setTimeout(function(){
+    var ti = document.querySelector(".titlein");
+    if(ti){ ti.focus(); try{ ti.select(); }catch(e){} }
+  }, 60);
+}
+
+function delNode(node){
+  var msg = "هتحذف «" + (node.title || "بدون اسم") + "»";
+  if(node.children.length){
+    var eps = totalEps(node.children);
+    msg += " ومعاه " + cnt(node.children.length,"تقسيم واحد","تقسيمين","تقسيمات","تقسيم");
+    if(eps) msg += " و" + cnt(eps,"حلقة واحدة","حلقتين","حلقات","حلقة");
+  }
+  msg += ".\n\nالأرقام مش هتتغير.";
+  if(!confirm(msg)) return;
+  var loc = locate(node.id);
+  if(!loc) return;
+  var i = loc.list.indexOf(loc.node);
+  if(i < 0) return;
+  loc.list.splice(i,1);
+  save();
+  go(loc.chain.slice(0,-1));
+  toast("اتحذف");
+}
+
+/* ---------- rendering ---------- */
+
+var listHost = null;
+
+function render(){
+  if(WS === "ea"){ renderEA(); return; }
+  var node = current();
+  if(path.length && !node){ path = []; node = null; }
+  app.innerHTML = "";
+  app.appendChild(brandHeader());
+  var wrap = el("div","wrap");
+  app.appendChild(wrap);
+
+  /* top bar */
+  var top = el("div","topbar");
+  var nav = el("div","navrow");
+  if(path.length){
+    var back = el("button","back","› رجوع");
+    back.setAttribute("aria-label","رجوع");
+    back.onclick = up;
+    nav.appendChild(back);
+  }
+  nav.appendChild(wsBar());
+  top.appendChild(nav);
+
+  var srow = el("div","searchrow");
+  var sbox = el("div","searchwrap");
+  var inp = el("input","search");
+  inp.type = "text";
+  inp.inputMode = "search";
+  inp.placeholder = "بحث";
+  inp.setAttribute("aria-label","بحث");
+  inp.value = q;
+  inp.oninput = function(){ q = inp.value; renderList(); toggleClear(); };
+  sbox.appendChild(inp);
+  var clr = el("button","clearq","×");
+  clr.setAttribute("aria-label","مسح البحث");
+  clr.onclick = function(){ q = ""; inp.value = ""; renderList(); toggleClear(); inp.focus(); };
+  sbox.appendChild(clr);
+  function toggleClear(){ clr.style.display = q.length ? "block" : "none"; }
+  toggleClear();
+  srow.appendChild(sbox);
+  var add = el("button","addbtn","+ إضافة " + addKind());
+  add.setAttribute("aria-label","إضافة " + addKind());
+  add.onclick = addChild;
+  srow.appendChild(add);
+  top.appendChild(srow);
+
+  wrap.appendChild(top);
+
+  if(!storageOK){
+    wrap.appendChild(el("div","warn","مش قادر أحفظ على الجهاز. التعديلات هتضيع لما تقفل الصفحة."));
+  }
+
+  /* header / node panel */
+  if(!node){
+    var h1 = el("h1","big",S.title || "تكاية فؤش");
+    wrap.appendChild(h1);
+    wrap.appendChild(el("div","sub", cnt(S.children.length,"فرع رئيسي واحد","فرعين رئيسيين","فروع رئيسية","فرع رئيسي") + " · " + cnt(totalEps(S.children),"حلقة واحدة","حلقتين","حلقات","حلقة")));
+  } else {
+    wrap.appendChild(nodePanel(node));
+  }
+
+  /* list */
+  listHost = el("div","list");
+  wrap.appendChild(listHost);
+  renderList();
+
+  var addEnd = el("button","addwide","+ إضافة " + addKind());
+  addEnd.setAttribute("aria-label","إضافة " + addKind());
+  addEnd.onclick = addChild;
+  wrap.appendChild(addEnd);
+
+  if(node){
+    var del = el("button","delbtn","حذف");
+    del.onclick = function(){ delNode(node); };
+    wrap.appendChild(del);
+  }
+  autoGrowAll();
+}
+
+function autoGrow(t){
+  if(!t) return;
+  t.style.height = "auto";
+  var max = Math.round((window.innerHeight || 800) * 0.6);
+  var h = t.scrollHeight + 2;
+  if(h > max){ t.style.height = max + "px"; t.style.overflowY = "auto"; }
+  else { t.style.height = h + "px"; t.style.overflowY = "hidden"; }
+}
+function autoGrowAll(){
+  var all = document.querySelectorAll(".titlein, .prose.raw");
+  for(var i=0;i<all.length;i++){ if(all[i].offsetParent !== null) autoGrow(all[i]); }
+}
+
+function nodePanel(node){
+  var p = el("div","panel");
+  p.appendChild(el("div","level", levelLabel(node)));
+
+  var ti = el("textarea","titlein");
+  ti.rows = 1;
+  ti.value = node.title;
+  ti.placeholder = "الاسم";
+  ti.setAttribute("aria-label","اسم العنصر");
+  ti.oninput = function(){ node.title = ti.value; save(); autoGrow(ti); };
+  ti.onkeydown = function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); ti.blur(); } };
+  p.appendChild(ti);
+
+  var sw = el("div","switch");
+  [["b","تقسيم"],["e","حلقة"]].forEach(function(pair){
+    var b = el("button","swbtn" + (node.t === pair[0] ? " on" : ""), pair[1]);
+    b.onclick = function(){ node.t = pair[0]; save(); render(); };
+    sw.appendChild(b);
+  });
+  p.appendChild(labelled("نوع العنصر", sw));
+
+  if(node.t === "e"){
+    var st = el("div","statusrow");
+    STATUS.forEach(function(s){
+      var b = el("button","status" + (node.status === s ? " on" : ""), s);
+      b.onclick = function(){ node.status = s; save(); render(); };
+      st.appendChild(b);
+    });
+    p.appendChild(labelled("الحالة", st));
+
+    var lrow = el("div","linkrow");
+    var li = el("input","linkin");
+    li.type = "text";
+    li.inputMode = "url";
+    li.dir = "ltr";
+    li.value = node.link;
+    li.placeholder = "https://drive.google.com/…";
+    li.setAttribute("aria-label","لينك الدرايف");
+    li.oninput = function(){ node.link = li.value; save(); };
+    var lb = el("button","openbtn","فتح");
+    lb.onclick = function(){ openLink(node.link); };
+    lrow.appendChild(li); lrow.appendChild(lb);
+    p.appendChild(labelled("لينك الدرايف", lrow));
+
+    p.appendChild(proseField(node, "script", "السيناريو", "اكتب سكريبت الحلقة هنا", true, "scriptview", "scriptin"));
+  }
+  p.appendChild(proseField(node, "note", "ملاحظات", node.t === "e" ? "ملاحظات صغيرة" : "ليه الفرع ده موجود / ملاحظات", false, "noteview", "notein"));
+  return p;
+}
+function rowFor(node, chain, crumb){
+  var b = el("button","row");
+  b.appendChild(el("span","num", String(node.n)));
+  var body = el("span","rowbody");
+  body.appendChild(el("span","rowtitle", node.title || "بدون اسم"));
+  var meta = metaFor(node);
+  if(meta) body.appendChild(el("span","rowmeta", meta));
+  if(crumb) body.appendChild(el("span","crumb", crumb));
+  b.appendChild(body);
+  if(node.t === "e" && node.children.length === 0){
+    b.appendChild(el("span","badge" + stCls(node.status), node.status));
+  }
+  b.onclick = function(){ go(chain); };
+  return b;
+}
+
+function chainFor(node){
+  var loc = locate(node.id);
+  return loc ? loc.chain : [node.id];
+}
+
+function renderList(){
+  if(!listHost) return;
+  listHost.innerHTML = "";
+  var node = current();
+  var leafEpisode = node && node.t === "e" && !node.children.length;
+  var list = node ? node.children : S.children;
+  var chainBase = path.slice();
+  var needle = q.trim().toLowerCase();
+
+  if(!needle){
+    if(leafEpisode) return;              /* an episode has no list of its own */
+    if(!list.length){
+      listHost.appendChild(el("div","empty","مفيش حاجة هنا لسه. دوس «إضافة " + addKind() + "» تحت."));
+      return;
+    }
+    for(var i=0;i<list.length;i++){
+      listHost.appendChild(rowFor(list[i], path.concat([list[i].id]), ""));
+    }
+    return;
+  }
+
+  /* search: inside this list, or the whole tree when there is no list here */
+  var fromRoot = !node || leafEpisode;
+  if(fromRoot){ list = S.children; chainBase = []; }
+
+  var hits = [];
+  function walk(nodes, chain, trail){
+    for(var i=0;i<nodes.length;i++){
+      var n = nodes[i];
+      var c = chain.concat([n.id]);
+      var hay = (n.title + " " + n.note + " " + n.script + " " + n.link).toLowerCase();
+      if(hay.indexOf(needle) >= 0) hits.push({node:n, chain:c, trail:trail});
+      walk(n.children, c, trail.concat([n.title]));
+    }
+  }
+  walk(list, chainBase, []);
+
+  if(!hits.length){
+    listHost.appendChild(el("div","empty","مفيش نتايج لـ «" + q.trim() + "»."));
+    return;
+  }
+  for(var k=0;k<hits.length;k++){
+    var h = hits[k];
+    var trail = h.trail.filter(function(x){ return x && x.length; });
+    listHost.appendChild(rowFor(h.node, h.chain, trail.join(" ‹ ")));
+  }
+}
+
+/* ================= workspace switch ================= */
+
+function wsBar(){
+  var bar = el("div","wsbar");
+  var opts = [["takkaya","تكاية فؤش"],["ea","شرق آسيا"]];
+  for(var i=0;i<opts.length;i++){
+    (function(pair){
+      var on = WS === pair[0];
+      var b = el("button","wsbtn" + (on ? " on" : ""), pair[1]);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.onclick = function(){
+        if(WS === pair[0]) return;
+        WS = pair[0];
+        q = "";
+        render();
+      };
+      bar.appendChild(b);
+    })(opts[i]);
+  }
+  return bar;
+}
+
+/* ================= East Asia workspace: screens ================= */
+
+function renderEA(){
+  var m = eaMonth();
+  var t = eaTopic();
+  if(eaPath.length && !m){ eaPath = []; m = null; t = null; }
+  if(m && eaPath.length > 1 && !t){ eaPath = [m.id]; t = null; }
+
+  app.innerHTML = "";
+  app.appendChild(brandHeader());
+  var wrap = el("div","wrap");
+  app.appendChild(wrap);
+
+  var top = el("div","topbar");
+  var nav = el("div","navrow");
+  if(eaPath.length){
+    var back = el("button","back","› رجوع");
+    back.setAttribute("aria-label","رجوع");
+    back.onclick = function(){ eaGo(eaPath.slice(0,-1)); };
+    nav.appendChild(back);
+  }
+  nav.appendChild(wsBar());
+  top.appendChild(nav);
+
+  var srow = el("div","searchrow");
+  var sbox = el("div","searchwrap");
+  var inp = el("input","search");
+  inp.type = "text";
+  inp.inputMode = "search";
+  inp.placeholder = "بحث";
+  inp.setAttribute("aria-label","بحث");
+  inp.value = q;
+  inp.oninput = function(){ q = inp.value; eaRenderList(eaMonth(), eaTopic()); toggleClear(); };
+  sbox.appendChild(inp);
+  var clr = el("button","clearq","×");
+  clr.setAttribute("aria-label","مسح البحث");
+  clr.onclick = function(){ q = ""; inp.value = ""; eaRenderList(eaMonth(), eaTopic()); toggleClear(); inp.focus(); };
+  sbox.appendChild(clr);
+  function toggleClear(){ clr.style.display = q.length ? "block" : "none"; }
+  toggleClear();
+  srow.appendChild(sbox);
+
+  var add = el("button","addbtn","+ إضافة " + eaAddKind());
+  add.setAttribute("aria-label","إضافة " + eaAddKind());
+  add.onclick = eaAdd;
+  srow.appendChild(add);
+  top.appendChild(srow);
+
+  wrap.appendChild(top);
+
+  if(!storageOK){
+    wrap.appendChild(el("div","warn","مش قادر أحفظ على الجهاز. التعديلات هتضيع لما تقفل الصفحة."));
+  }
+
+  if(!m){
+    wrap.appendChild(el("h1","big", E.title || "شرق آسيا"));
+    var sub = "شغل التصوير";
+    if(E.months.length){
+      sub += " · " + cnt(E.months.length,"شهر واحد","شهرين","شهور","شهر") + " · " + cnt(eaTopicCount(E),"موضوع واحد","موضوعين","مواضيع","موضوع");
+    }
+    wrap.appendChild(el("div","sub", sub));
+  } else if(!t){
+    wrap.appendChild(monthPanel(m));
+  } else {
+    wrap.appendChild(topicPanel(m, t));
+  }
+
+  listHost = el("div","list");
+  wrap.appendChild(listHost);
+  eaRenderList(m, t);
+
+  var addEnd = el("button","addwide","+ إضافة " + eaAddKind());
+  addEnd.setAttribute("aria-label","إضافة " + eaAddKind());
+  addEnd.onclick = eaAdd;
+  wrap.appendChild(addEnd);
+
+  if(t){
+    var d1 = el("button","delbtn","حذف الموضوع");
+    d1.onclick = function(){ eaDelTopic(m, t); };
+    wrap.appendChild(d1);
+  } else if(m){
+    var d2 = el("button","delbtn","حذف الشهر");
+    d2.onclick = function(){ eaDelMonth(m); };
+    wrap.appendChild(d2);
+  }
+  autoGrowAll();
+}
+
+function monthPanel(m){
+  var p = el("div","panel");
+  p.appendChild(el("div","level","شهر " + m.n));
+
+  var ti = el("textarea","titlein");
+  ti.rows = 1;
+  ti.value = m.title;
+  ti.placeholder = "اسم الشهر";
+  ti.setAttribute("aria-label","اسم الشهر");
+  ti.oninput = function(){ m.title = ti.value; save(); autoGrow(ti); };
+  ti.onkeydown = function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); ti.blur(); } };
+  p.appendChild(ti);
+
+  p.appendChild(el("div","mmeta", monthMeta(m)));
+
+  var tr = el("div","tglrow");
+  [["delivered","اتسلّمت"],["paid","اتقبضت"]].forEach(function(pair){
+    var on = !!m[pair[0]];
+    var b = el("button","tgl" + (on ? " on" : ""), (on ? "✓ " : "") + pair[1]);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.onclick = function(){ m[pair[0]] = !m[pair[0]]; save(); render(); };
+    tr.appendChild(b);
+  });
+  p.appendChild(labelled("آخر الشهر", tr));
+  return p;
+}
+
+function topicPanel(m, t){
+  var p = el("div","panel");
+  p.appendChild(el("div","level","موضوع " + t.n + " · " + (m.title || "بدون اسم")));
+
+  var ti = el("textarea","titlein");
+  ti.rows = 1;
+  ti.value = t.title;
+  ti.placeholder = "اسم الموضوع";
+  ti.setAttribute("aria-label","اسم الموضوع");
+  ti.oninput = function(){ t.title = ti.value; save(); autoGrow(ti); };
+  ti.onkeydown = function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); ti.blur(); } };
+  p.appendChild(ti);
+
+  var st = el("div","statusrow");
+  STATUS_EA.forEach(function(s){
+    var b = el("button","status" + (t.status === s ? " on" : ""), s);
+    b.onclick = function(){ t.status = s; save(); render(); };
+    st.appendChild(b);
+  });
+  p.appendChild(labelled("الحالة", st));
+
+  var lrow = el("div","linkrow");
+  var li = el("input","linkin");
+  li.type = "text";
+  li.inputMode = "url";
+  li.dir = "ltr";
+  li.value = t.link;
+  li.placeholder = "https://drive.google.com/…";
+  li.setAttribute("aria-label","لينك الدرايف");
+  li.oninput = function(){ t.link = li.value; save(); };
+  var lb = el("button","openbtn","فتح");
+  lb.onclick = function(){ openLink(t.link); };
+  lrow.appendChild(li); lrow.appendChild(lb);
+  p.appendChild(labelled("لينك الدرايف", lrow));
+
+  p.appendChild(proseField(t, "script", "السيناريو", "اكتب سكريبت الموضوع هنا", true, "scriptview", "scriptin"));
+  p.appendChild(proseField(t, "note", "ملاحظات", "ملاحظات صغيرة", false, "noteview", "notein"));
+  return p;
+}
+
+function monthRow(m){
+  var b = el("button","row");
+  b.appendChild(el("span","num", String(m.n)));
+  var body = el("span","rowbody");
+  body.appendChild(el("span","rowtitle", m.title || "بدون اسم"));
+  body.appendChild(el("span","rowmeta", monthMeta(m)));
+  b.appendChild(body);
+  if(m.delivered) b.appendChild(el("span","badge st-delivered","اتسلّم"));
+  if(m.paid) b.appendChild(el("span","badge st-paid","اتقبض"));
+  b.onclick = function(){ eaGo([m.id]); };
+  return b;
+}
+
+function topicRow(m, t, crumb){
+  var b = el("button","row");
+  b.appendChild(el("span","num", String(t.n)));
+  var body = el("span","rowbody");
+  body.appendChild(el("span","rowtitle", t.title || "بدون اسم"));
+  if(crumb) body.appendChild(el("span","crumb", m.title || "بدون اسم"));
+  b.appendChild(body);
+  b.appendChild(el("span","badge" + stCls(t.status), t.status));
+  b.onclick = function(){ eaGo([m.id, t.id]); };
+  return b;
+}
+
+function topicHay(t){
+  return (t.title + " " + t.note + " " + t.script + " " + t.link).toLowerCase();
+}
+
+function eaRenderList(m, t){
+  if(!listHost) return;
+  listHost.innerHTML = "";
+  var needle = q.trim().toLowerCase();
+
+  if(!needle){
+    if(t) return;                                  /* a topic has no list of its own */
+    if(!m){
+      if(!E.months.length){ listHost.appendChild(el("div","empty","مفيش شهور لسه. دوس «إضافة شهر» تحت.")); return; }
+      for(var i=0;i<E.months.length;i++) listHost.appendChild(monthRow(E.months[i]));
+      return;
+    }
+    if(!m.topics.length){ listHost.appendChild(el("div","empty","مفيش مواضيع في الشهر ده. دوس «إضافة موضوع» تحت.")); return; }
+    for(var j=0;j<m.topics.length;j++) listHost.appendChild(topicRow(m, m.topics[j], false));
+    return;
+  }
+
+  var hits = [];
+  if(m && !t){
+    for(var a=0;a<m.topics.length;a++){
+      if(topicHay(m.topics[a]).indexOf(needle) >= 0) hits.push({m:m, t:m.topics[a], crumb:false});
+    }
+  } else {
+    for(var b2=0;b2<E.months.length;b2++){
+      var mm = E.months[b2];
+      if(String(mm.title).toLowerCase().indexOf(needle) >= 0) hits.push({m:mm, t:null, crumb:false});
+      for(var c=0;c<mm.topics.length;c++){
+        if(topicHay(mm.topics[c]).indexOf(needle) >= 0) hits.push({m:mm, t:mm.topics[c], crumb:true});
+      }
+    }
+  }
+  if(!hits.length){ listHost.appendChild(el("div","empty","مفيش نتايج لـ «" + q.trim() + "».")); return; }
+  for(var k=0;k<hits.length;k++){
+    var h = hits[k];
+    if(h.t) listHost.appendChild(topicRow(h.m, h.t, h.crumb));
+    else listHost.appendChild(monthRow(h.m));
+  }
+}
+
+/* ---------- East Asia: add / delete ---------- */
+
+function eaAddKind(){ return eaMonth() ? "موضوع" : "شهر"; }
+
+function eaAdd(){
+  var m = eaMonth(), t = eaTopic();
+  var fresh = null;
+  if(t){
+    fresh = {id:uid(), n:nextN(m.topics), title:"", note:"", script:"", link:"", status:"جديد"};
+    m.topics.push(fresh);
+    save();
+    eaGo([m.id, fresh.id]);
+  } else if(m){
+    fresh = {id:uid(), n:nextN(m.topics), title:"", note:"", script:"", link:"", status:"جديد"};
+    m.topics.push(fresh);
+    save();
+    eaGo([m.id, fresh.id]);
+  } else {
+    fresh = {id:uid(), n:nextN(E.months), title:suggestMonthName(), delivered:false, paid:false, topics:[]};
+    E.months.push(fresh);
+    save();
+    eaGo([fresh.id]);
+  }
+  setTimeout(function(){
+    var ti = document.querySelector(".titlein");
+    if(ti){ ti.focus(); try{ ti.select(); }catch(e){} }
+  }, 60);
+}
+
+function eaDelMonth(m){
+  var msg = "هتحذف شهر «" + (m.title || "بدون اسم") + "»";
+  if(m.topics.length) msg += " ومعاه " + cnt(m.topics.length,"موضوع واحد","موضوعين","مواضيع","موضوع");
+  msg += ".\n\nالأرقام مش هتتغير.";
+  if(!confirm(msg)) return;
+  var i = E.months.indexOf(m);
+  if(i < 0) return;
+  E.months.splice(i,1);
+  save();
+  eaGo([]);
+  toast("اتحذف");
+}
+
+function eaDelTopic(m, t){
+  if(!confirm("هتحذف «" + (t.title || "بدون اسم") + "».\n\nالأرقام مش هتتغير.")) return;
+  var i = m.topics.indexOf(t);
+  if(i < 0) return;
+  m.topics.splice(i,1);
+  save();
+  eaGo([m.id]);
+  toast("اتحذف");
+}
+
+/* ---------- firebase ---------- */
+
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAkRGKY6Y6LlDvTr94iFlBDb01UxVZFZkU",
+  authDomain: "fo2sh-techaya.firebaseapp.com",
+  databaseURL: "https://fo2sh-techaya-default-rtdb.firebaseio.com",
+  projectId: "fo2sh-techaya",
+  storageBucket: "fo2sh-techaya.firebasestorage.app",
+  messagingSenderId: "12489521194",
+  appId: "1:12489521194:web:58cc6a583fa587b4161873"
+};
+
+/* ---------- boot ---------- */
+
+function readHash(){
+  try{
+    var h = location.hash || "";
+    path = h.replace(/^#\/?/, "").split("/").filter(function(x){ return x.length > 0; });
+  }catch(e){ path = []; }
+  if(path.length && !current()) path = [];
+}
+
+function applyState(t, e){
+  S = norm(t ? clone(t) : clone(SEED));
+  E = normEA(e ? clone(e) : clone(EA_SEED));
+  eaPath = []; q = "";
+  readHash();
+}
+
+function applyLocal(){
+  S = load();
+  E = loadEA();
+  eaPath = []; q = "";
+  readHash();
+}
+
+S = norm(clone(SEED));
+E = normEA(clone(EA_SEED));
+readHash();
+
+CloudSync.init({
+  config: FIREBASE_CONFIG,
+  appRoot: app,
+  brand: { mark: MARK_SRC, word: WORD_SRC },
+  get: function(){ return { takkaya: S, eastasia: E }; },
+  apply: applyState,
+  applyLocal: applyLocal,
+  render: render
+});
+CloudSync.boot();
+
+window.addEventListener("beforeunload", function(){ try{ CloudSync.flush(); }catch(e){} });
+document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "hidden"){ try{ CloudSync.flush(); }catch(e){} } });
+
+window.takkaya = {state:function(){ return S; }, eastasia:function(){ return E; }, save:save, ws:function(w){ WS = w; render(); },
+  cloud:CloudSync};
+})();
+</script>
+</body>
+</html>
