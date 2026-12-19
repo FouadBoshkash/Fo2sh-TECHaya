@@ -200,6 +200,12 @@ body{padding-bottom:104px}
 .signbtn:active{background:var(--navy-deep)}
 .signbtn[disabled]{opacity:.6;cursor:default}
 .signretry{height:46px;font-size:15px;margin-top:18px}
+.signform{margin:0;text-align:right}
+.signfield{display:block;margin:0 0 12px}
+.signlabel{display:block;font-size:13.5px;color:var(--mute);margin:0 3px 6px}
+.signinput{font:inherit;font-size:16px;width:100%;height:50px;border:1px solid var(--hair);border-radius:12px;padding:0 14px;background:var(--wash);color:var(--text);direction:ltr;text-align:left}
+.signinput:focus{outline:none;border-color:var(--cyan);background:#fff;box-shadow:0 0 0 3px rgba(124,206,226,.28)}
+.signhint{font-size:13px;line-height:1.6;color:var(--mute);margin-top:14px}
 .signnote{font-size:14.5px;line-height:1.65;color:var(--mute);margin-top:14px}
 .signerr{font-size:14px;line-height:1.55;color:#A8322B;font-weight:600;margin-top:12px;border:1px solid rgba(194,69,61,.35);background:rgba(194,69,61,.06);border-radius:12px;padding:9px 12px}
 .signwait{font-size:15.5px;color:var(--mute);line-height:1.6}
@@ -241,15 +247,25 @@ function why(e){
   var c = String((e && (e.code || e.name)) || "").toLowerCase();
   var m = String((e && e.message) || "");
   if(c.indexOf("permission") >= 0 || /permission_denied/i.test(m)) return "مفيش إذن للقراءة أو الكتابة في قاعدة البيانات";
-  if(c.indexOf("popup-closed") >= 0) return "قفلت نافذة الدخول قبل ما تخلص";
-  if(c.indexOf("popup-blocked") >= 0) return "المتصفح منع نافذة الدخول، جرّب تاني";
+  if(c.indexOf("wrong-password") >= 0) return "الباسورد غلط";
+  if(c.indexOf("invalid-credential") >= 0 || c.indexOf("invalid-login") >= 0) return "الإيميل أو الباسورد غلط";
+  if(c.indexOf("user-not-found") >= 0) return "مفيش حساب بالإيميل ده";
+  if(c.indexOf("email-already-in-use") >= 0) return "الإيميل ده متسجل قبل كده";
+  if(c.indexOf("weak-password") >= 0) return "الباسورد قصير، لازم 6 حروف على الأقل";
+  if(c.indexOf("invalid-email") >= 0) return "الإيميل مش مكتوب صح";
+  if(c.indexOf("too-many-requests") >= 0) return "محاولات كتير، استنى شوية وجرّب تاني";
+  if(c.indexOf("api-key") >= 0 || c.indexOf("invalid-api") >= 0) return "مفتاح البروجكت (apiKey) مش مقبول";
+  if(c.indexOf("configuration-not-found") >= 0) return "إعدادات الدخول ناقصة في Firebase";
+  if(c.indexOf("operation-not-allowed") >= 0) return "الدخول بالإيميل والباسورد مش مفعّل في Firebase";
   if(c.indexOf("unauthorized") >= 0 || /unauthorized/i.test(m)) return "اللينك ده مش متسجل في Authorized domains في Firebase";
-  if(c.indexOf("operation-not-allowed") >= 0) return "الدخول بحساب جوجل مش مفعّل";
   if(c.indexOf("network") >= 0 || /network|offline|timeout/i.test(m)) return "النت واقف";
-  if(c.indexOf("cancelled") >= 0 || c.indexOf("canceled") >= 0) return "الدخول اتلغى";
-  if(c.indexOf("internal-error") >= 0) return "جوجل رفض الدخول، جرّب تاني";
+  if(c.indexOf("internal-error") >= 0) return "السيرفر رفض الدخول، جرّب تاني";
   return "حصلت مشكلة، جرّب تاني";
 }
+
+function ecode(e){ return String((e && (e.code || e.message)) || e || ""); }
+
+function msgErr(text, code){ var e = new Error(text); e.userMessage = text; e.code = code; return e; }
 
 /* ---------- footer: same bar, same look as today ---------- */
 function bar(){
@@ -311,14 +327,51 @@ function screen(){
   var box = el("div", "signwrap");
   var inner = el("div", "signbox");
   inner.appendChild(el("h1", "signtitle", "Fo2sh TECHaya"));
-  var b = el("button", "signbtn", "ادخل بحساب جوجل");
-  b.setAttribute("aria-label", "الدخول بحساب جوجل");
-  b.onclick = function(){ signIn(b); };
-  inner.appendChild(b);
-  inner.appendChild(el("div", "signnote", "شغلك كله محفوظ في حسابك على جوجل، وبيتزامن لوحده بين الموبايل والكمبيوتر."));
+
+  var form = el("form", "signform");
+  form.setAttribute("novalidate", "novalidate");
+
+  var f1 = el("label", "signfield");
+  f1.appendChild(el("span", "signlabel", "البريد الإلكتروني"));
+  var mail = el("input", "signinput");
+  mail.type = "email";
+  mail.name = "email";
+  mail.dir = "ltr";
+  mail.inputMode = "email";
+  mail.autocomplete = "username";
+  mail.spellcheck = false;
+  mail.setAttribute("aria-label", "البريد الإلكتروني");
+  mail.value = C.mail || "";
+  f1.appendChild(mail);
+  form.appendChild(f1);
+
+  var f2 = el("label", "signfield");
+  f2.appendChild(el("span", "signlabel", "كلمة السر"));
+  var pass = el("input", "signinput");
+  pass.type = "password";
+  pass.name = "password";
+  pass.dir = "ltr";
+  pass.autocomplete = "current-password";
+  pass.setAttribute("aria-label", "كلمة السر");
+  f2.appendChild(pass);
+  form.appendChild(f2);
+
+  var b = el("button", "signbtn", "دخول");
+  b.type = "submit";
+  b.setAttribute("aria-label", "دخول");
+  form.appendChild(b);
+
+  form.onsubmit = function(ev){
+    if(ev && ev.preventDefault) ev.preventDefault();
+    submit(mail.value, pass.value, b);
+  };
+  inner.appendChild(form);
+
+  inner.appendChild(el("div", "signhint", "نفس الإيميل والباسورد على الموبايل والكمبيوتر."));
   if(C.err) inner.appendChild(el("div", "signerr", C.err));
   box.appendChild(inner);
   root.appendChild(box);
+  if((window.innerWidth || 0) > 820){ try{ (C.mail ? pass : mail).focus(); }catch(e){} }
   foot();
 }
 
@@ -352,11 +405,11 @@ function load(){
       auth: m[1].getAuth(app),
       db: m[2].getDatabase(app),
       onAuth: m[1].onAuthStateChanged,
-      signIn: m[1].signInWithPopup,
-      redirect: m[1].signInWithRedirect,
-      redirectResult: m[1].getRedirectResult,
+      emailIn: m[1].signInWithEmailAndPassword,
+      emailNew: m[1].createUserWithEmailAndPassword,
+      persist: m[1].setPersistence,
+      localPersistence: m[1].browserLocalPersistence,
       out: m[1].signOut,
-      Provider: m[1].GoogleAuthProvider,
       ref: m[2].ref, get: m[2].get, set: m[2].set, onValue: m[2].onValue
     };
     fb.auth = fb.api.auth; fb.db = fb.api.db;
@@ -369,25 +422,37 @@ function load(){
   return fb.loading;
 }
 
-function isPhoneLike(){
-  try{
-    if(/Android|iPhone|iPad|iPod|Mobile|Opera Mini/i.test(navigator.userAgent || "")) return true;
-    if(window.matchMedia && window.matchMedia("(max-width: 820px)").matches) return true;
-  }catch(e){}
-  return false;
-}
-
-function signIn(btn){
+function submit(mailV, passV, btn){
+  var m = String(mailV || "").trim();
+  var p = String(passV || "");
+  C.mail = m;
+  if(!m || !p){ C.err = "اكتب الإيميل وكلمة السر."; screen(); return; }
   if(btn) btn.disabled = true;
   C.err = ""; C.st = "authing"; foot();
   load().then(function(api){
-    var p = new api.Provider();
-    /* full-page sign-in everywhere: the popup gets closed by the browser on some setups */
-    return api.redirect(api.auth, p);
+    /* stay signed in on this device */
+    return api.persist(api.auth, api.localPersistence).catch(function(){});
   }).then(function(){
-    /* onAuthStateChanged finishes the job */
+    var api = fb.api;
+    return api.emailIn(api.auth, m, p).catch(function(e){
+      var c = String((e && e.code) || "");
+      if(c === "auth/user-not-found" || c === "auth/invalid-credential" || c === "auth/invalid-login-credentials" || c === "auth/wrong-password"){
+        /* no such account yet: make it with the same values */
+        return api.emailNew(api.auth, m, p).catch(function(e2){
+          if(String((e2 && e2.code) || "") === "auth/email-already-in-use"){
+            throw msgErr("الباسورد غلط للإيميل ده.", "auth/email-already-in-use");
+          }
+          throw e2;
+        });
+      }
+      throw e;
+    });
+  }).then(function(){
+    /* onAuthStateChanged takes it from here */
   }).catch(function(e){
-    C.st = "signin"; C.err = why(e) + " (" + String((e && (e.code || e.message)) || e) + ")"; screen();
+    C.st = "signin";
+    C.err = (e && e.userMessage ? e.userMessage : why(e)) + " (" + ecode(e) + ")";
+    screen();
   });
 }
 
@@ -401,21 +466,18 @@ function signOut(){
 function wire(){
   C.st = "boot"; waiting("بنجهّز…");
   load().then(function(api){
-    try{
-      api.redirectResult(api.auth).catch(function(e){ C.st = "signin"; C.err = why(e) + " (" + String((e && (e.code || e.message)) || e) + ")"; screen(); });
-    }catch(e){}
     api.onAuth(api.auth, function(u){
       if(u && u.uid) enter(u);
       else leave();
     });
   }).catch(function(e){
-    C.st = "signin"; C.err = fb.err || why(e); screen();
+    C.st = "signin"; C.err = (fb.err || why(e)) + " (" + ecode(e) + ")"; screen();
   });
 }
 
 function leave(){
   if(C.unsub){ try{ C.unsub(); }catch(e){} C.unsub = null; }
-  C.st = "signin"; C.uid = ""; C.mail = ""; C.err = "";
+  C.st = "signin"; C.uid = ""; C.err = "";
   C.dirty = false; C.writing = false; C.again = false;
   clearTimeout(C.timer);
   screen();
