@@ -74,6 +74,7 @@ h1.big::before{content:"";display:block;width:38px;height:3px;border-radius:2px;
 .num{flex:0 0 auto;min-width:30px;font-size:24px;font-weight:700;line-height:1.15;text-align:center;color:var(--plum);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
 .rowbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .rowtitle{font-size:19px;font-weight:600;line-height:1.4;color:var(--navy)}
+.rowtitle .cam{display:inline-block;vertical-align:-2px;margin-inline-start:7px;color:rgba(25,28,48,.4)}
 .rowmeta{font-size:14px;color:var(--mute)}
 .badge{flex:0 0 auto;font-size:13px;font-weight:600;line-height:1.4;padding:3px 9px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
 .badge.st-idea{background:rgba(25,28,48,.06);border-color:rgba(25,28,48,.13);color:rgba(25,28,48,.78)}
@@ -2181,6 +2182,7 @@ function norm(n){
   if(typeof n.note !== "string") n.note = "";
   if(typeof n.script !== "string") n.script = "";
   if(typeof n.link !== "string") n.link = "";
+  if(typeof n.imgl !== "string") n.imgl = "";
   if(STATUS.indexOf(n.status) < 0) n.status = "فكرة";
   if(!Array.isArray(n.children)) n.children = [];
   for(var i=0;i<n.children.length;i++) norm(n.children[i]);
@@ -2208,6 +2210,7 @@ function normTopic(t){
   if(typeof t.note !== "string") t.note = "";
   if(typeof t.script !== "string") t.script = "";
   if(typeof t.link !== "string") t.link = "";
+  if(typeof t.imgl !== "string") t.imgl = "";
   if(STATUS_EA.indexOf(t.status) < 0) t.status = "جديد";
   return t;
 }
@@ -2737,6 +2740,44 @@ function autoGrowAll(){
   for(var i=0;i<all.length;i++){ if(all[i].offsetParent !== null) autoGrow(all[i]); }
 }
 
+function linkRow(node, key, label){
+  var row = el("div","linkrow");
+  var inp = el("input","linkin");
+  inp.type = "text";
+  inp.inputMode = "url";
+  inp.dir = "ltr";
+  inp.value = (typeof node[key] === "string") ? node[key] : "";
+  inp.placeholder = "https://drive.google.com/…";
+  inp.setAttribute("aria-label", label);
+  inp.oninput = function(){ node[key] = inp.value; save(); };
+  var btn = el("button","openbtn","فتح");
+  btn.onclick = function(){ openLink(node[key]); };
+  row.appendChild(inp);
+  row.appendChild(btn);
+  return row;
+}
+
+function camMark(){
+  var s = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  s.setAttribute("viewBox","0 0 24 24");
+  s.setAttribute("width","15");
+  s.setAttribute("height","15");
+  s.setAttribute("aria-hidden","true");
+  s.setAttribute("class","cam");
+  var p = document.createElementNS("http://www.w3.org/2000/svg","path");
+  p.setAttribute("fill","currentColor");
+  p.setAttribute("d","M9 3h6l1.4 2H21a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4.6L9 3zm3 5.2a5.3 5.3 0 1 0 0 10.6 5.3 5.3 0 0 0 0-10.6zm0 2a3.3 3.3 0 1 1 0 6.6 3.3 3.3 0 0 1 0-6.6z");
+  s.appendChild(p);
+  return s;
+}
+
+function titleLine(node){
+  var t = el("span","rowtitle");
+  t.textContent = node.title || "بدون اسم";
+  if(typeof node.imgl === "string" && node.imgl.trim()) t.appendChild(camMark());
+  return t;
+}
+
 function nodePanel(node){
   var p = el("div","panel");
   p.appendChild(el("div","level", levelLabel(node)));
@@ -2781,6 +2822,8 @@ function nodePanel(node){
     lrow.appendChild(li); lrow.appendChild(lb);
     p.appendChild(labelled("لينك الدرايف", lrow));
 
+    p.appendChild(labelled("لينك الصور", linkRow(node, "imgl", "لينك الصور")));
+
     p.appendChild(proseField(node, "script", "السيناريو", "اكتب سكريبت الحلقة هنا", true, "scriptview", "scriptin"));
   }
   p.appendChild(proseField(node, "note", "ملاحظات", node.t === "e" ? "ملاحظات صغيرة" : "ليه الفرع ده موجود / ملاحظات", false, "noteview", "notein"));
@@ -2790,7 +2833,7 @@ function rowFor(node, chain, crumb){
   var b = el("button","row");
   b.appendChild(el("span","num", String(node.n)));
   var body = el("span","rowbody");
-  body.appendChild(el("span","rowtitle", node.title || "بدون اسم"));
+  body.appendChild(titleLine(node));
   var meta = metaFor(node);
   if(meta) body.appendChild(el("span","rowmeta", meta));
   if(crumb) body.appendChild(el("span","crumb", crumb));
@@ -2837,7 +2880,7 @@ function renderList(){
     for(var i=0;i<nodes.length;i++){
       var n = nodes[i];
       var c = chain.concat([n.id]);
-      var hay = (n.title + " " + n.note + " " + n.script + " " + n.link).toLowerCase();
+      var hay = (n.title + " " + n.note + " " + n.script + " " + n.link + " " + n.imgl).toLowerCase();
       if(hay.indexOf(needle) >= 0) hits.push({node:n, chain:c, trail:trail});
       walk(n.children, c, trail.concat([n.title]));
     }
@@ -3027,6 +3070,8 @@ function topicPanel(m, t){
   lrow.appendChild(li); lrow.appendChild(lb);
   p.appendChild(labelled("لينك الدرايف", lrow));
 
+  p.appendChild(labelled("لينك الصور", linkRow(t, "imgl", "لينك الصور")));
+
   p.appendChild(proseField(t, "script", "السيناريو", "اكتب سكريبت الموضوع هنا", true, "scriptview", "scriptin"));
   p.appendChild(proseField(t, "note", "ملاحظات", "ملاحظات صغيرة", false, "noteview", "notein"));
   return p;
@@ -3049,7 +3094,7 @@ function topicRow(m, t, crumb){
   var b = el("button","row");
   b.appendChild(el("span","num", String(t.n)));
   var body = el("span","rowbody");
-  body.appendChild(el("span","rowtitle", t.title || "بدون اسم"));
+  body.appendChild(titleLine(t));
   if(crumb) body.appendChild(el("span","crumb", m.title || "بدون اسم"));
   b.appendChild(body);
   b.appendChild(el("span","badge" + stCls(t.status), t.status));
@@ -3058,7 +3103,7 @@ function topicRow(m, t, crumb){
 }
 
 function topicHay(t){
-  return (t.title + " " + t.note + " " + t.script + " " + t.link).toLowerCase();
+  return (t.title + " " + t.note + " " + t.script + " " + t.link + " " + t.imgl).toLowerCase();
 }
 
 function eaRenderList(m, t){
