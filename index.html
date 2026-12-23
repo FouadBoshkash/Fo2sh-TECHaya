@@ -379,6 +379,21 @@ h1.big .glowline{display:block;height:2px;width:44px;margin-bottom:10px;border-r
 .adds{display:flex;gap:10px;margin-top:18px}
 .adds .addwide{margin-top:0;flex:1;font-size:14.5px;padding:0 8px}
 
+/* ---------- branch head: title + rail (search above a small notes square) ---------- */
+.headsplit{display:grid;grid-template-columns:1fr 132px;gap:12px;align-items:start;margin-top:2px}
+.headsplit .titlein{width:100%}
+.rail{display:flex;flex-direction:column;gap:9px}
+.rail .searchrow{margin:0;justify-content:stretch}
+.rail .searchwrap{width:100%}
+.rail .sinput{height:40px;font-size:13px;padding:0 11px 0 32px;border-radius:13px}
+.rail .sicon{inset-inline-end:10px}
+.notesq .prose.view,.notesq .prose.raw{min-height:126px;font-size:12.5px;line-height:1.5;padding:9px 10px;border-radius:14px}
+
+/* ---------- name row (title + chips on the left) ---------- */
+.namerow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}
+.namerow .chips{justify-content:flex-end;max-width:210px}
+.namerow .chip{height:38px;padding:0 12px;font-size:13.5px}
+
 </style>
 </head>
 <body>
@@ -740,6 +755,8 @@ function deleteSection(sec){
     .then(function(){ return api.set(api.ref(api.db, "sections/" + sec.id), null); })
     .then(function(){
       Y.list = (Y.list || []).filter(function(x){ return x.id !== sec.id; });
+      renumber(Y.list);
+      Y.list.forEach(function(x){ api.set(api.ref(api.db, "sections/" + x.id + "/n"), x.n).catch(function(){}); });
       delete Y.data[sec.id]; delete Y.rev[sec.id];
       try{ localStorage.removeItem(cacheKey(sec.id)); }catch(e){}
       cacheSections();
@@ -1422,7 +1439,7 @@ function renderInvite(root){
   var sec = secById(V.secId);
   var name = sec ? sec.name : "";
   var sc = el("div","screen");
-  sc.appendChild(hdr({ back:function(){ V.name = "app"; render(); } }));
+  sc.appendChild(hdr({ sec: secById(V.secId), back:function(){ V.name = "app"; render(); } }));
 
   var page = el("div","page");
   page.appendChild(bigTitle("كود الدعوة"));
@@ -1739,21 +1756,28 @@ function statusRow(sid, node, list){
   return row;
 }
 
-function linkRow(sid, node){
+function linkRow(sid, node, key, ph, label){
+  key = key || "link";
+  ph = ph || "https://drive.google.com/…";
+  label = label || "لينك الدرايف";
   var row = el("div","linkrow");
   var inp = document.createElement("input");
   inp.className = "linkin";
   inp.type = "text";
   inp.inputMode = "url";
   inp.dir = "ltr";
-  inp.value = node.link || "";
-  inp.placeholder = "https://drive.google.com/…";
-  inp.setAttribute("aria-label","لينك الدرايف");
-  inp.oninput = function(){ node.link = inp.value; saveSection(sid); };
+  inp.value = node[key] || "";
+  inp.placeholder = ph;
+  inp.setAttribute("aria-label", label);
+  inp.oninput = function(){ node[key] = inp.value; saveSection(sid); };
   var btn = el("button","openbtn","فتح");
-  btn.onclick = function(){ openLink(node.link); };
+  btn.onclick = function(){ openLink(node[key]); };
   row.appendChild(inp); row.appendChild(btn);
   return row;
+}
+
+function renumber(list){
+  (list || []).forEach(function(x, i){ if(x) x.n = i + 1; });
 }
 
 function openLink(u){
@@ -1898,7 +1922,7 @@ function refreshList(){
   }
 }
 
-function fillTreeList(host, sid, d, path, list){
+function fillTreeList(host, sid, d, path, list, emptyMsg){
   var needle = (V.q || "").trim().toLowerCase();
   var items = list;
   if(needle){
@@ -1908,7 +1932,7 @@ function fillTreeList(host, sid, d, path, list){
     });
   }
   if(!items.length){
-    host.appendChild(el("div","empty", needle ? ("مفيش نتايج لـ «" + V.q.trim() + "».") : "مفيش حاجة هنا لسه."));
+    host.appendChild(el("div","empty", needle ? ("مفيش نتايج لـ «" + V.q.trim() + "».") : (emptyMsg || "مفيش حاجة هنا لسه.")));
     return;
   }
   items.forEach(function(n){
@@ -1965,6 +1989,7 @@ function delTreeNode(sid, d, path){
   var i = list.indexOf(node);
   if(i < 0) return;
   list.splice(i,1);
+  renumber(list);
   saveSection(sid);
   V.path = path.slice(0,-1);
   render();
@@ -2021,24 +2046,12 @@ function renderTree(root, sec, d){
     page.appendChild(el("div","slabel","لينك الدرايف"));
     page.appendChild(linkRow(sid, node));
     page.appendChild(el("div","slabel","لينك الصور"));
-    var il = el("div","linkrow");
-    var iin = document.createElement("input");
-    iin.className = "linkin"; iin.type = "text"; iin.inputMode = "url"; iin.dir = "ltr";
-    iin.value = node.imgl || ""; iin.placeholder = "https://…"; iin.setAttribute("aria-label","لينك الصور");
-    iin.oninput = function(){ node.imgl = iin.value; saveSection(sid); };
-    il.appendChild(iin);
-    page.appendChild(il);
+    page.appendChild(linkRow(sid, node, "imgl", "https://…", "لينك الصور"));
     page.appendChild(el("div","slabel","ملاحظات"));
     page.appendChild(proseField(sid, node, "note", "ملاحظات", "ملاحظات صغيرة", ""));
     page.appendChild(el("div","slabel","السيناريو"));
     page.appendChild(proseField(sid, node, "script", "السيناريو", "اكتب سكريبت الحلقة هنا", "script"));
-    if(node.children && node.children.length){
-      page.appendChild(el("div","slabel","جوه الحلقة دي"));
-      var hc = el("div","list");
-      page.appendChild(hc);
-      fillTreeList(hc, sid, d, path, node.children);
-    }
-    page.appendChild(addRow(sid, d, path));
+
     page.appendChild(delBtn("حذف الحلقة", function(){ delTreeNode(sid, d, path); }));
     page.appendChild(bottomBar("حفظ",
       function(){ flushAll().then(function(){ V.snap = null; V.path = path.slice(0,-1); render(); }); },
@@ -2047,22 +2060,28 @@ function renderTree(root, sec, d){
   } else {
     var lr = el("div","levelrow");
     lr.appendChild(el("div","lv", levelLabel(path, node)));
-    var sw = el("div","switch");
-    [["b","تقسيم"],["e","حلقة"]].forEach(function(pp){
-      var b = el("button","swbtn" + (node.t === pp[0] ? " on" : ""), pp[1]);
-      b.onclick = function(){ node.t = pp[0]; saveSection(sid); render(); };
-      sw.appendChild(b);
-    });
-    lr.appendChild(sw);
     page.appendChild(lr);
-    page.appendChild(titleField(sid, node, "اسم الفرع"));
-    page.appendChild(el("div","slabel","ملاحظات"));
-    page.appendChild(proseField(sid, node, "note", "ملاحظات", "ليه الفرع ده موجود / ملاحظات", ""));
-    page.appendChild(searchRow());
-    page.appendChild(el("div","slabel","التقسيمات والحلقات"));
-    var host = el("div","list");
-    page.appendChild(host);
-    fillTreeList(host, sid, d, path, list);
+
+    var hs = el("div","headsplit");
+    hs.appendChild(titleField(sid, node, "اسم الفرع"));
+    var rail = el("div","rail");
+    rail.appendChild(searchRow());
+    var nb = el("div","notesq");
+    nb.appendChild(proseField(sid, node, "note", "ملاحظات", "ملاحظات", ""));
+    rail.appendChild(nb);
+    hs.appendChild(rail);
+    page.appendChild(hs);
+
+    var eps = list.filter(function(x){ return x.t === "e"; });
+    var subs = list.filter(function(x){ return x.t !== "e"; });
+    page.appendChild(el("div","slabel","حلقات"));
+    var epHost = el("div","list");
+    page.appendChild(epHost);
+    fillTreeList(epHost, sid, d, path, eps, "مفيش حلقات هنا لسه.");
+    page.appendChild(el("div","slabel","تقسيمات"));
+    var subHost = el("div","list");
+    page.appendChild(subHost);
+    fillTreeList(subHost, sid, d, path, subs, "مفيش تقسيمات هنا لسه.");
     page.appendChild(addRow(sid, d, path));
     page.appendChild(delBtn("حذف", function(){ delTreeNode(sid, d, path); }));
     page.appendChild(bottomBar("حفظ",
@@ -2142,7 +2161,7 @@ function renderPlan(root, sec, d){
       A.role === "owner" ? function(){ V.name = "entry"; V.path = []; render(); } : null,
       A.role === "owner" ? function(){ openInvite(sid); } : null));
   } else {
-    sc.appendChild(hdr({ back:function(){ V.snap = null; V.path = path.slice(0,-1); render(); },
+    sc.appendChild(hdr({ sec: sec, back:function(){ V.snap = null; V.path = path.slice(0,-1); render(); },
       act: (A.role === "owner" && path.length === 1) ? { icon:I.invite, label:"دعوة", fn:function(){ openInvite(sid); } } : null }));
   }
 
@@ -2167,9 +2186,8 @@ function renderPlan(root, sec, d){
     }
   } else if(!topic){
     page.appendChild(crumbLine([sec.name]));
-    page.appendChild(titleField(sid, month, "اسم الشهر"));
-    page.appendChild(el("div","sub", monthMeta(month)));
-    page.appendChild(el("div","slabel","آخر الشهر"));
+    var nr = el("div","namerow");
+    nr.appendChild(titleField(sid, month, "اسم الشهر"));
     var tr = el("div","chips");
     [["delivered","اتسلّم"],["paid","اتقبض"]].forEach(function(p){
       var on = !!month[p[0]];
@@ -2177,7 +2195,9 @@ function renderPlan(root, sec, d){
       b.onclick = function(){ month[p[0]] = !month[p[0]]; saveSection(sid); render(); };
       tr.appendChild(b);
     });
-    page.appendChild(tr);
+    nr.appendChild(tr);
+    page.appendChild(nr);
+    page.appendChild(el("div","sub", monthMeta(month)));
     page.appendChild(el("div","slabel","المواضيع"));
     var host2 = el("div","list");
     page.appendChild(host2);
@@ -2188,11 +2208,14 @@ function renderPlan(root, sec, d){
     page.appendChild(delBtn("حذف الشهر", function(){ delMonth(sid, d, month); }));
   } else {
     page.appendChild(crumbLine([sec.name, month.title || "بدون اسم", "موضوع " + topic.n]));
-    page.appendChild(titleField(sid, topic, "اسم الموضوع"));
-    page.appendChild(el("div","slabel","الحالة"));
-    page.appendChild(statusRow(sid, topic, STATUS_EA));
+    var nr2 = el("div","namerow");
+    nr2.appendChild(titleField(sid, topic, "اسم الموضوع"));
+    nr2.appendChild(statusRow(sid, topic, STATUS_EA));
+    page.appendChild(nr2);
     page.appendChild(el("div","slabel","لينك الدرايف"));
     page.appendChild(linkRow(sid, topic));
+    page.appendChild(el("div","slabel","لينك الصور"));
+    page.appendChild(linkRow(sid, topic, "imgl", "https://…", "لينك الصور"));
     page.appendChild(el("div","slabel","ملاحظات"));
     page.appendChild(proseField(sid, topic, "note", "ملاحظات", "ملاحظات صغيرة", ""));
     page.appendChild(el("div","slabel","السيناريو"));
@@ -2297,6 +2320,7 @@ function delMonth(sid, d, m){
   var i = d.months.indexOf(m);
   if(i < 0) return;
   d.months.splice(i,1);
+  renumber(d.months);
   saveSection(sid);
   V.path = [];
   render();
@@ -2308,6 +2332,7 @@ function delTopic(sid, d, m, t){
   var i = m.topics.indexOf(t);
   if(i < 0) return;
   m.topics.splice(i,1);
+  renumber(m.topics);
   saveSection(sid);
   V.path = [m.id];
   render();
