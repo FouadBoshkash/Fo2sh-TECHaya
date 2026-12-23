@@ -1850,8 +1850,8 @@ function rowBtn(o){
   body.appendChild(el("span","rt", o.title || "بدون اسم"));
   if(o.meta) body.appendChild(el("span","rm", o.meta));
   b.appendChild(body);
-  if(o.badge){ b.appendChild(el("span","badge " + o.badgeCls, o.badge)); }
   b.appendChild(el("span","spacer"));
+  if(o.badge){ b.appendChild(el("span","badge " + o.badgeCls, o.badge)); }
   var ch = el("span","chev"); ch.appendChild(svg(I.chev, 18)); b.appendChild(ch);
   b.onclick = o.onclick;
   return b;
@@ -2198,14 +2198,14 @@ function renderTree(root, sec, d){
     stw.appendChild(statusChip(node));
     nrE.appendChild(stw);
     page.appendChild(nrE);
-    page.appendChild(el("div","slabel","لينك الدرايف"));
-    page.appendChild(linkRow(sid, node));
-    page.appendChild(el("div","slabel","لينك الصور"));
-    page.appendChild(linkRow(sid, node, "imgl", "https://…", "لينك الصور"));
     page.appendChild(el("div","slabel","ملاحظات"));
     page.appendChild(proseField(sid, node, "note", "ملاحظات", "ملاحظات صغيرة", ""));
     page.appendChild(el("div","slabel","السيناريو"));
     page.appendChild(proseField(sid, node, "script", "السيناريو", "اكتب سكريبت الحلقة هنا", "script"));
+    page.appendChild(el("div","slabel","لينك الصور"));
+    page.appendChild(linkRow(sid, node, "imgl", "https://…", "لينك الصور"));
+    page.appendChild(el("div","slabel","لينك الدرايف"));
+    page.appendChild(linkRow(sid, node));
 
     page.appendChild(delBtn("حذف الحلقة", function(){ delTreeNode(sid, d, path); }));
     page.appendChild(bottomBar("حفظ",
@@ -2268,7 +2268,7 @@ function findTopic(m, id){
 }
 function eaUploaded(m){
   var c = 0;
-  for(var i=0;i<m.topics.length;i++){ if(m.topics[i].status === "مرفوع") c++; }
+  for(var i=0;i<m.topics.length;i++){ if(statusOf(m.topics[i]) === "مرفوع") c++; }
   return c;
 }
 function monthMeta(m){
@@ -2374,14 +2374,14 @@ function renderPlan(root, sec, d){
     stw2.appendChild(statusChip(topic));
     nr2.appendChild(stw2);
     page.appendChild(nr2);
-    page.appendChild(el("div","slabel","لينك الدرايف"));
-    page.appendChild(linkRow(sid, topic));
-    page.appendChild(el("div","slabel","لينك الصور"));
-    page.appendChild(linkRow(sid, topic, "imgl", "https://…", "لينك الصور"));
     page.appendChild(el("div","slabel","ملاحظات"));
     page.appendChild(proseField(sid, topic, "note", "ملاحظات", "ملاحظات صغيرة", ""));
     page.appendChild(el("div","slabel","السيناريو"));
     page.appendChild(proseField(sid, topic, "script", "السيناريو", "اكتب سكريبت الموضوع هنا", "script"));
+    page.appendChild(el("div","slabel","لينك الصور"));
+    page.appendChild(linkRow(sid, topic, "imgl", "https://…", "لينك الصور"));
+    page.appendChild(el("div","slabel","لينك الدرايف"));
+    page.appendChild(linkRow(sid, topic));
     page.appendChild(delBtn("حذف الموضوع", function(){ delTopic(sid, d, month, topic); }));
     page.appendChild(bottomBar("حفظ",
       function(){ flushAll().then(function(){ V.snap = null; V.path = path.slice(0,-1); render(); }); },
