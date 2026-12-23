@@ -342,6 +342,43 @@ h1.big .glowline{display:block;height:2px;width:44px;margin-bottom:10px;border-r
 .prosebox{display:block}
 .badgewrap{display:flex;gap:6px;flex:0 0 auto;align-items:center}
 
+/* ---------- header brand (logo + wordmark) ---------- */
+.hdr-brand{display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%}
+.hdr-brand img{display:block;height:auto}
+.hdr-brand .hb-shield{height:34px}
+.hdr-brand .hb-word{height:25px;width:auto}
+.hdr-brand .hb-tech{height:13px;width:auto;opacity:.95}
+.hdr-brand .hb-ea{height:42px;width:auto;max-width:200px;object-fit:contain}
+.hdr-brand .hb-custom{height:42px;width:auto;max-width:120px;object-fit:contain}
+.hdr-brand .hb-tile{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(124,206,226,.4);background:rgba(124,206,226,.07);color:var(--cyanl)}
+
+/* ---------- uniform section cards ---------- */
+.card-logo{display:flex;align-items:center;justify-content:center;gap:8px;min-height:104px;width:100%}
+.card-logo.col{flex-direction:column;gap:6px}
+.card-logo img{display:block;height:auto}
+.card-del{position:absolute;top:10px;inset-inline-end:10px;width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;
+  border:1px solid rgba(221,142,115,.45);background:rgba(12,8,10,.72);color:#E8A98F;font-size:17px;line-height:1}
+.card-del:active{background:rgba(221,142,115,.22)}
+
+/* ---------- compact search, left aligned ---------- */
+.searchrow{display:flex;justify-content:flex-end;margin:14px 0 2px}
+.searchrow .searchwrap{width:168px;flex:0 0 auto}
+.searchrow .sinput{height:42px;font-size:14px;padding:0 13px 0 36px;border-radius:14px}
+.searchrow .sicon{inset-inline-end:12px}
+.searchrow .sicon svg{width:15px;height:15px}
+
+/* ---------- level row with kind switch at the left ---------- */
+.levelrow{display:flex;align-items:center;gap:10px;margin:18px 2px 6px}
+.levelrow .lv{font-size:13.5px;font-weight:700;color:rgba(148,243,250,.9);letter-spacing:.2px}
+.levelrow .switch{flex:0 0 auto;margin-inline-start:auto;padding:3px}
+.levelrow .swbtn{height:36px;padding:0 14px;font-size:13.5px}
+
+/* ---------- paired add buttons ---------- */
+.adds{display:flex;gap:10px;margin-top:18px}
+.adds .addwide{margin-top:0;flex:1;font-size:14.5px;padding:0 8px}
+
 </style>
 </head>
 <body>
@@ -520,7 +557,7 @@ function loadFB(){
 /* ---------- app state ---------- */
 var A = { user:null, uid:"", mail:"", role:null, sid:null, ready:false };
 var V = { name:"entry", secId:null, path:[], q:"", err:"", busy:false, snap:null };
-var Y = { list:[], data:{}, rev:{}, timer:{}, writing:{}, again:{}, dirty:{}, unsubs:[], state:"idle", err:"", savedAt:null, loading:false };
+var Y = { list:[], data:{}, rev:{}, timer:{}, writing:{}, again:{}, dirty:{}, unsubs:[], state:"idle", err:"", savedAt:null, loading:false, synced:false };
 
 var LSK = { sec:"fo2sh.sections.v1", last:"fo2sh.last.v1", oldTree:"takkaya.tree.v1", oldEA:"eastasia.shoot.v1" };
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -665,6 +702,7 @@ function listenSections(){
   var api = FB.api;
   if(!api) return;
   api.onValue(api.ref(api.db,"sections"), function(snap){
+    Y.synced = true;
     var v = snap.exists() ? snap.val() : null;
     if(v && typeof v === "object" && Object.keys(v).length) applySections(v);
     if(V.name === "entry") render();
@@ -687,6 +725,30 @@ function applySections(v){
   arr.sort(function(a,b){ return (a.n||0) - (b.n||0); });
   Y.list = arr;
   cacheSections();
+}
+
+function deleteSection(sec){
+  if(A.role !== "owner") return;
+  var n = (Y.list || []).length;
+  var msg = "هتحذف قسم «" + (sec.name || "بدون اسم") + "» وكل اللي جواه؟";
+  if(n <= 1) msg = "ده آخر قسم عندك. " + msg;
+  if(!confirm(msg + "\n\nالحلقات والشهور اللي جوه القسم هيتمسحوا خالص.")) return;
+  if(!confirm("متأكد؟ الخطوة دي مش بترجع.")) return;
+  var api = FB.api;
+  if(!api){ toast("مش متصل بقاعدة البيانات"); return; }
+  api.set(api.ref(api.db, "content/" + sec.id), null)
+    .then(function(){ return api.set(api.ref(api.db, "sections/" + sec.id), null); })
+    .then(function(){
+      Y.list = (Y.list || []).filter(function(x){ return x.id !== sec.id; });
+      delete Y.data[sec.id]; delete Y.rev[sec.id];
+      try{ localStorage.removeItem(cacheKey(sec.id)); }catch(e){}
+      cacheSections();
+      attached[sec.id] = true;
+      if(V.secId === sec.id){ V.secId = null; V.path = []; }
+      toast("اتحذف");
+      render();
+    })
+    .catch(function(e){ toast("مش قادر أحذف القسم"); });
 }
 
 function defaultSections(){
@@ -936,6 +998,32 @@ function signOut(){
    ============================================================ */
 function clearApp(){ var a = document.getElementById("app"); a.innerHTML = ""; return a; }
 
+function brandBlock(sec){
+  var box = el("div","hdr-brand");
+  var id = sec ? sec.id : "";
+  if(id === "takkaya"){
+    var s1 = document.createElement("img"); s1.className = "hb-shield"; s1.src = IMG.shield; s1.alt = ""; box.appendChild(s1);
+    var s2 = document.createElement("img"); s2.className = "hb-word"; s2.src = IMG.word; s2.alt = "FO2SH"; box.appendChild(s2);
+    var s3 = document.createElement("img"); s3.className = "hb-tech"; s3.src = IMG.techaya; s3.alt = "TECHaya"; box.appendChild(s3);
+    return box;
+  }
+  var logo = logoOf(sec);
+  if(logo){
+    var im = document.createElement("img");
+    im.className = (id === "eastasia") ? "hb-ea" : "hb-custom";
+    im.src = logo; im.alt = sec && sec.name ? sec.name : "";
+    box.appendChild(im);
+  } else {
+    var tile = el("div","hb-tile");
+    tile.appendChild(svg(kindIcon(sec ? sec.kind : "tree"), 20));
+    box.appendChild(tile);
+  }
+  if(id !== "eastasia"){
+    var w = document.createElement("img"); w.className = "hb-word"; w.src = IMG.word; w.alt = "FO2SH"; box.appendChild(w);
+  }
+  return box;
+}
+
 function hdr(opts){
   opts = opts || {};
   var h = el("div","hdr");
@@ -946,9 +1034,13 @@ function hdr(opts){
     b.onclick = opts.back;
     h.appendChild(b);
   }
-  var t = document.createElement("img");
-  t.className = "hdr-title"; t.src = IMG.title; t.alt = "Fo2sh Content";
-  h.appendChild(t);
+  if(opts.sec){
+    h.appendChild(brandBlock(opts.sec));
+  } else {
+    var t = document.createElement("img");
+    t.className = "hdr-title"; t.src = IMG.title; t.alt = "Fo2sh Content";
+    h.appendChild(t);
+  }
   if(opts.act){
     var a = el("button","hdr-act");
     a.setAttribute("aria-label", opts.act.label || "");
@@ -1018,29 +1110,35 @@ function render(){
 function cardFor(sec){
   var b = el("button","card " + (sec.id === "eastasia" ? "card-copper" : "card-cyan"));
   b.setAttribute("aria-label", sec.name);
+  var box = el("div","card-logo");
   if(sec.id === "takkaya"){
+    box.className = "card-logo col";
     var sh = document.createElement("img"); sh.className = "card-shield"; sh.src = IMG.shield; sh.alt = "";
-    b.appendChild(sh);
+    box.appendChild(sh);
     var wd = document.createElement("img"); wd.className = "card-word"; wd.src = IMG.word; wd.alt = "FO2SH";
-    b.appendChild(wd);
+    box.appendChild(wd);
     var tc = document.createElement("img"); tc.className = "card-techaya"; tc.src = IMG.techaya; tc.alt = "TECHaya";
-    b.appendChild(tc);
-  } else if(sec.id === "eastasia"){
-    /* the full east-asia logo already carries its name */
-    var ea = document.createElement("img"); ea.className = "card-ea"; ea.src = IMG.ea; ea.alt = sec.name || "شرق أسيّا";
-    b.appendChild(ea);
+    box.appendChild(tc);
   } else {
     var logo = logoOf(sec);
     if(logo){
       var im = document.createElement("img"); im.className = "card-ea"; im.src = logo; im.alt = "";
-      b.appendChild(im);
+      box.appendChild(im);
     } else {
       var tile = el("div","card-icon"); tile.appendChild(svg(kindIcon(sec.kind), 34));
-      b.appendChild(tile);
+      box.appendChild(tile);
     }
-    b.appendChild(el("div","card-name", sec.name || "قسم"));
   }
+  b.appendChild(box);
+  var builtinBrand = !!(sec.logo && sec.logo.t === "img" && (sec.logo.v === "shield" || sec.logo.v === "ea"));
+  if(!builtinBrand) b.appendChild(el("div","card-name", sec.name || "قسم"));
   b.onclick = function(){ openSection(sec.id); };
+  if(A.role === "owner"){
+    var del = el("button","card-del","×");
+    del.setAttribute("aria-label","حذف القسم");
+    del.onclick = function(ev){ if(ev){ ev.stopPropagation(); ev.preventDefault(); } deleteSection(sec); };
+    b.appendChild(del);
+  }
   return b;
 }
 
@@ -1055,7 +1153,8 @@ function renderEntry(root){
 
   var list = Y.list.slice();
   if(A.role === "member") list = list.filter(function(s){ return s.id === A.sid; });
-  if(!list.length) list = [{ id:"takkaya", name:"تكاية فؤش", kind:"tree" }, { id:"eastasia", name:"شرق أسيّا", kind:"plan" }];
+  if(!list.length && !Y.synced) list = [{ id:"takkaya", name:"تكاية فؤش", kind:"tree" }, { id:"eastasia", name:"شرق أسيّا", kind:"plan" }];
+  if(!list.length) wrap.appendChild(el("div","sub","مفيش أقسام لسه. اعمل قسم من تحت."));
 
   var cards = el("div","cards");
   list.forEach(function(sec){ cards.appendChild(cardFor(sec)); });
@@ -1763,6 +1862,29 @@ function toolRow(addFn, addLabel){
   return row;
 }
 
+function searchRow(){
+  var row = el("div","searchrow");
+  var w = el("div","searchwrap");
+  var i = document.createElement("input");
+  i.className = "sinput"; i.type = "text"; i.placeholder = "بحث"; i.value = V.q || "";
+  i.setAttribute("aria-label","بحث");
+  var ic = el("span","sicon"); ic.appendChild(svg(I.search, 18));
+  w.appendChild(ic); w.appendChild(i);
+  i.oninput = function(){ V.q = i.value; refreshList(); };
+  row.appendChild(w);
+  return row;
+}
+
+function addRow(sid, d, path){
+  var box = el("div","adds");
+  var sub = el("button","addwide","+ إضافة تقسيم فرعي");
+  sub.onclick = function(){ addNode(sid, d, path, "b"); };
+  var ep = el("button","addwide","+ إضافة حلقة");
+  ep.onclick = function(){ addNode(sid, d, path, "e"); };
+  box.appendChild(sub); box.appendChild(ep);
+  return box;
+}
+
 function refreshList(){
   var host = document.querySelector(".list");
   if(!host) return;
@@ -1813,9 +1935,9 @@ function addKindShort(d, path){
   return path.length === 0 ? "فرع" : "تقسيم";
 }
 
-function addNode(sid, d, path){
+function addNode(sid, d, path, kind){
   var list = path.length ? (treeNode(d, path).children || []) : d.children;
-  var t = list.length ? list[0].t : (path.length <= 1 ? "b" : "e");
+  var t = kind === "e" ? "e" : "b";
   var fresh = normNode({ id:uid(), n:nextN(list), t:t, title:"", note:"", script:"", link:"", imgl:"", status:"فكرة", children:[] });
   list.push(fresh);
   saveSection(sid);
@@ -1860,6 +1982,7 @@ function renderTree(root, sec, d){
 
   var sc = el("div","screen");
   sc.appendChild(hdr({
+    sec: sec,
     back: isRoot
       ? (A.role === "owner" ? function(){ V.name = "entry"; V.path = []; V.snap = null; render(); } : null)
       : function(){ V.snap = null; V.path = path.slice(0,-1); render(); },
@@ -1877,9 +2000,14 @@ function renderTree(root, sec, d){
   if(!isRoot) page.appendChild(crumbLine(parts));
 
   if(isRoot){
-    page.appendChild(bigTitle(sec.name));
-    page.appendChild(el("div","sub", cnt(d.children.length,"فرع رئيسي واحد","فرعين رئيسيين","فروع رئيسية","فرع رئيسي") + " · " + cnt(totalEps(d.children),"حلقة واحدة","حلقتين","حلقات","حلقة")));
-    page.appendChild(toolRow(function(){ addNode(sid, d, []); }, "إضافة " + addKindShort(d, [])));
+    page.appendChild(searchRow());
+    page.appendChild(el("div","slabel","الفروع الرئيسية"));
+    var host0 = el("div","list");
+    page.appendChild(host0);
+    fillTreeList(host0, sid, d, [], d.children);
+    var addW = el("button","addwide","+ إضافة فرع رئيسي");
+    addW.onclick = function(){ addNode(sid, d, [], "b"); };
+    page.appendChild(addW);
     if(A.role === "member"){
       var out = el("button","linkbtn","خروج من الحساب");
       out.style.margin = "26px auto 0"; out.style.display = "block";
@@ -1888,23 +2016,6 @@ function renderTree(root, sec, d){
     }
   } else if(isEp){
     page.appendChild(titleField(sid, node, "اسم الحلقة"));
-  } else {
-    page.appendChild(toolRow(function(){ addNode(sid, d, path); }, "إضافة " + addKindShort(d, path)));
-    page.appendChild(el("div","slabel", levelLabel(path, node)));
-    page.appendChild(titleField(sid, node, "اسم الفرع"));
-    var sw = el("div","switch");
-    [["b","تقسيم"],["e","حلقة"]].forEach(function(p){
-      var b = el("button","swbtn" + (node.t === p[0] ? " on" : ""), p[1]);
-      b.onclick = function(){ node.t = p[0]; saveSection(sid); render(); };
-      sw.appendChild(b);
-    });
-    page.appendChild(el("div","slabel","نوع العنصر"));
-    page.appendChild(sw);
-    page.appendChild(el("div","slabel","ملاحظات"));
-    page.appendChild(proseField(sid, node, "note", "ملاحظات", "ليه الفرع ده موجود / ملاحظات", ""));
-  }
-
-  if(isEp){
     page.appendChild(el("div","slabel","الحالة"));
     page.appendChild(statusRow(sid, node, STATUS));
     page.appendChild(el("div","slabel","لينك الدرايف"));
@@ -1921,26 +2032,43 @@ function renderTree(root, sec, d){
     page.appendChild(proseField(sid, node, "note", "ملاحظات", "ملاحظات صغيرة", ""));
     page.appendChild(el("div","slabel","السيناريو"));
     page.appendChild(proseField(sid, node, "script", "السيناريو", "اكتب سكريبت الحلقة هنا", "script"));
+    if(node.children && node.children.length){
+      page.appendChild(el("div","slabel","جوه الحلقة دي"));
+      var hc = el("div","list");
+      page.appendChild(hc);
+      fillTreeList(hc, sid, d, path, node.children);
+    }
+    page.appendChild(addRow(sid, d, path));
     page.appendChild(delBtn("حذف الحلقة", function(){ delTreeNode(sid, d, path); }));
     page.appendChild(bottomBar("حفظ",
       function(){ flushAll().then(function(){ V.snap = null; V.path = path.slice(0,-1); render(); }); },
       function(){ dropSnap(node); saveSection(sid); V.path = path.slice(0,-1); render(); }));
     if(!V.snap || V.snap.id !== node.id) takeSnap(node);
   } else {
-    page.appendChild(el("div","slabel", isRoot ? "الفروع" : "التقسيمات"));
+    var lr = el("div","levelrow");
+    lr.appendChild(el("div","lv", levelLabel(path, node)));
+    var sw = el("div","switch");
+    [["b","تقسيم"],["e","حلقة"]].forEach(function(pp){
+      var b = el("button","swbtn" + (node.t === pp[0] ? " on" : ""), pp[1]);
+      b.onclick = function(){ node.t = pp[0]; saveSection(sid); render(); };
+      sw.appendChild(b);
+    });
+    lr.appendChild(sw);
+    page.appendChild(lr);
+    page.appendChild(titleField(sid, node, "اسم الفرع"));
+    page.appendChild(el("div","slabel","ملاحظات"));
+    page.appendChild(proseField(sid, node, "note", "ملاحظات", "ليه الفرع ده موجود / ملاحظات", ""));
+    page.appendChild(searchRow());
+    page.appendChild(el("div","slabel","التقسيمات والحلقات"));
     var host = el("div","list");
     page.appendChild(host);
     fillTreeList(host, sid, d, path, list);
-    var addW = el("button","addwide", "+ إضافة " + addKind(d, path));
-    addW.onclick = function(){ addNode(sid, d, path); };
-    page.appendChild(addW);
-    if(!isRoot){
-      page.appendChild(delBtn("حذف", function(){ delTreeNode(sid, d, path); }));
-      page.appendChild(bottomBar("حفظ",
-        function(){ flushAll().then(function(){ V.snap = null; V.path = path.slice(0,-1); render(); }); },
-        function(){ dropSnap(node); saveSection(sid); V.path = path.slice(0,-1); render(); }));
-      if(!V.snap || V.snap.id !== node.id) takeSnap(node);
-    }
+    page.appendChild(addRow(sid, d, path));
+    page.appendChild(delBtn("حذف", function(){ delTreeNode(sid, d, path); }));
+    page.appendChild(bottomBar("حفظ",
+      function(){ flushAll().then(function(){ V.snap = null; V.path = path.slice(0,-1); render(); }); },
+      function(){ dropSnap(node); saveSection(sid); V.path = path.slice(0,-1); render(); }));
+    if(!V.snap || V.snap.id !== node.id) takeSnap(node);
   }
 
   sc.appendChild(page);
@@ -1997,38 +2125,7 @@ function eaTotal(d){
 }
 
 function hdrSec(sec, onBack, onAct){
-  var h = el("div","hdr");
-  if(onBack){
-    var b = el("button","hdr-back");
-    b.setAttribute("aria-label","رجوع");
-    b.appendChild(svg(I.back, 20));
-    b.onclick = onBack;
-    h.appendChild(b);
-  }
-  if(onAct){
-    var a = el("button","hdr-act");
-    a.setAttribute("aria-label","دعوة");
-    a.appendChild(svg(I.invite, 20));
-    a.onclick = onAct;
-    h.appendChild(a);
-  }
-  var box = el("div","hdrsec");
-  var logo = logoOf(sec);
-  if(logo){
-    /* the east-asia logo already carries the name, so it stands alone */
-    var im = document.createElement("img");
-    im.src = logo; im.alt = sec.name || "";
-    im.className = "hdrsec-logo";
-    box.appendChild(im);
-    if(sec.id !== "eastasia") box.appendChild(el("div","hdrsec-name", sec.name || ""));
-  } else {
-    var tile = el("div","hdrsec-icon");
-    tile.appendChild(svg(kindIcon(sec.kind), 22));
-    box.appendChild(tile);
-    box.appendChild(el("div","hdrsec-name", sec.name || ""));
-  }
-  h.appendChild(box);
-  return h;
+  return hdr({ sec: sec, back: onBack, act: onAct ? { icon:I.invite, label:"دعوة", fn:onAct } : null });
 }
 
 function renderPlan(root, sec, d){
